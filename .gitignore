@@ -1,0 +1,9 @@
+data/
+*.zip
+*.tar.gz
+*.h5
+*.csv
+__pycache__/
+*.pt
+*.pth
+.DS_Store

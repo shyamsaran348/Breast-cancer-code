@@ -1,0 +1,4137 @@
+[
+  {
+    "id": "https://openalex.org/W2753919178",
+    "title": "DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network",
+    "year": 2018,
+    "citations": 1903,
+    "abstract": {
+      "BACKGROUND:": [
+        0
+      ],
+      "Medical": [
+        1
+      ],
+      "practitioners": [
+        2
+      ],
+      "use": [
+        3,
+        230
+      ],
+      "survival": [
+        4,
+        28,
+        55,
+        62,
+        95,
+        127,
+        142,
+        210
+      ],
+      "models": [
+        5,
+        29,
+        143,
+        149,
+        167
+      ],
+      "to": [
+        6,
+        45,
+        74,
+        109,
+        180,
+        187,
+        200,
+        229
+      ],
+      "explore": [
+        7
+      ],
+      "and": [
+        8,
+        17,
+        20,
+        61,
+        93,
+        104,
+        125,
+        144,
+        157,
+        174,
+        220,
+        241
+      ],
+      "understand": [
+        9
+      ],
+      "the": [
+        10,
+        21,
+        31,
+        168,
+        209,
+        244
+      ],
+      "relationships": [
+        11,
+        152
+      ],
+      "between": [
+        12,
+        100,
+        153,
+        170
+      ],
+      "patients'": [
+        13
+      ],
+      "covariates": [
+        14,
+        103,
+        156
+      ],
+      "(e.g.": [
+        15
+      ],
+      "clinical": [
+        16,
+        198
+      ],
+      "genetic": [
+        18
+      ],
+      "features)": [
+        19
+      ],
+      "effectiveness": [
+        22,
+        106,
+        175
+      ],
+      "of": [
+        23,
+        119,
+        160,
+        176,
+        212,
+        215,
+        223,
+        243,
+        246,
+        253
+      ],
+      "various": [
+        24
+      ],
+      "treatment": [
+        25,
+        47,
+        79,
+        105,
+        112,
+        178,
+        190,
+        205
+      ],
+      "options.": [
+        26
+      ],
+      "Standard": [
+        27
+      ],
+      "like": [
+        30
+      ],
+      "linear": [
+        32
+      ],
+      "Cox": [
+        33,
+        87
+      ],
+      "proportional": [
+        34,
+        88
+      ],
+      "hazards": [
+        35,
+        89
+      ],
+      "model": [
+        36,
+        46,
+        66
+      ],
+      "require": [
+        37
+      ],
+      "extensive": [
+        38
+      ],
+      "feature": [
+        39
+      ],
+      "engineering": [
+        40
+      ],
+      "or": [
+        41,
+        137
+      ],
+      "prior": [
+        42
+      ],
+      "medical": [
+        43,
+        227
+      ],
+      "knowledge": [
+        44
+      ],
+      "interaction": [
+        48,
+        69
+      ],
+      "at": [
+        49
+      ],
+      "an": [
+        50
+      ],
+      "individual": [
+        51,
+        189
+      ],
+      "level.": [
+        52
+      ],
+      "While": [
+        53
+      ],
+      "nonlinear": [
+        54
+      ],
+      "methods,": [
+        56
+      ],
+      "such": [
+        57
+      ],
+      "as": [
+        58,
+        77,
+        134,
+        136,
+        234
+      ],
+      "neural": [
+        59,
+        91,
+        232
+      ],
+      "networks": [
+        60,
+        233
+      ],
+      "forests,": [
+        63
+      ],
+      "can": [
+        64,
+        184
+      ],
+      "inherently": [
+        65
+      ],
+      "these": [
+        67
+      ],
+      "high-level": [
+        68
+      ],
+      "terms,": [
+        70
+      ],
+      "they": [
+        71
+      ],
+      "have": [
+        72
+      ],
+      "yet": [
+        73
+      ],
+      "be": [
+        75,
+        185
+      ],
+      "shown": [
+        76
+      ],
+      "effective": [
+        78
+      ],
+      "recommender": [
+        80
+      ],
+      "systems.": [
+        81
+      ],
+      "METHODS:": [
+        82
+      ],
+      "We": [
+        83,
+        115,
+        129,
+        162
+      ],
+      "introduce": [
+        84
+      ],
+      "DeepSurv,": [
+        85
+      ],
+      "a": [
+        86,
+        101,
+        117,
+        154,
+        171,
+        213,
+        235,
+        247
+      ],
+      "deep": [
+        90,
+        231
+      ],
+      "network": [
+        92
+      ],
+      "state-of-the-art": [
+        94,
+        141
+      ],
+      "method": [
+        96
+      ],
+      "for": [
+        97
+      ],
+      "modeling": [
+        98,
+        221
+      ],
+      "interactions": [
+        99
+      ],
+      "patient's": [
+        102,
+        155,
+        172,
+        248
+      ],
+      "in": [
+        107,
+        237
+      ],
+      "order": [
+        108
+      ],
+      "provide": [
+        110,
+        188
+      ],
+      "personalized": [
+        111,
+        204
+      ],
+      "recommendations.": [
+        113,
+        191
+      ],
+      "RESULTS:": [
+        114
+      ],
+      "perform": [
+        116
+      ],
+      "number": [
+        118
+      ],
+      "experiments": [
+        120
+      ],
+      "training": [
+        121
+      ],
+      "DeepSurv": [
+        122,
+        132,
+        147,
+        166,
+        183,
+        195,
+        224
+      ],
+      "on": [
+        123,
+        196,
+        250
+      ],
+      "simulated": [
+        124
+      ],
+      "real": [
+        126,
+        197
+      ],
+      "data.": [
+        128
+      ],
+      "demonstrate": [
+        130,
+        201
+      ],
+      "that": [
+        131,
+        146
+      ],
+      "performs": [
+        133
+      ],
+      "well": [
+        135
+      ],
+      "better": [
+        138
+      ],
+      "than": [
+        139
+      ],
+      "other": [
+        140
+      ],
+      "validate": [
+        145
+      ],
+      "successfully": [
+        148
+      ],
+      "increasingly": [
+        150
+      ],
+      "complex": [
+        151
+      ],
+      "their": [
+        158,
+        238,
+        251
+      ],
+      "risk": [
+        159,
+        252
+      ],
+      "failure.": [
+        161,
+        254
+      ],
+      "then": [
+        163
+      ],
+      "show": [
+        164,
+        181
+      ],
+      "how": [
+        165,
+        182,
+        202
+      ],
+      "relationship": [
+        169
+      ],
+      "features": [
+        173
+      ],
+      "different": [
+        177
+      ],
+      "options": [
+        179
+      ],
+      "used": [
+        186
+      ],
+      "Finally,": [
+        192
+      ],
+      "we": [
+        193
+      ],
+      "train": [
+        194
+      ],
+      "studies": [
+        199
+      ],
+      "it's": [
+        203
+      ],
+      "recommendations": [
+        206
+      ],
+      "would": [
+        207
+      ],
+      "increase": [
+        208
+      ],
+      "time": [
+        211
+      ],
+      "set": [
+        214
+      ],
+      "patients.": [
+        216
+      ],
+      "CONCLUSIONS:": [
+        217
+      ],
+      "The": [
+        218
+      ],
+      "predictive": [
+        219
+      ],
+      "capabilities": [
+        222
+      ],
+      "will": [
+        225
+      ],
+      "enable": [
+        226
+      ],
+      "researchers": [
+        228
+      ],
+      "tool": [
+        236
+      ],
+      "exploration,": [
+        239
+      ],
+      "understanding,": [
+        240
+      ],
+      "prediction": [
+        242
+      ],
+      "effects": [
+        245
+      ],
+      "characteristics": [
+        249
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W2931512726",
+    "title": "Human Tumor-Associated Macrophage and Monocyte Transcriptional Landscapes Reveal Cancer-Specific Reprogramming, Biomarkers, and Therapeutic Targets",
+    "year": 2019,
+    "citations": 952,
+    "abstract": {
+      "The": [
+        0
+      ],
+      "roles": [
+        1
+      ],
+      "of": [
+        2,
+        30,
+        100
+      ],
+      "tumor-associated": [
+        3
+      ],
+      "macrophages": [
+        4
+      ],
+      "(TAMs)": [
+        5
+      ],
+      "and": [
+        6,
+        22,
+        32,
+        39,
+        47,
+        67,
+        81,
+        92,
+        110
+      ],
+      "circulating": [
+        7
+      ],
+      "monocytes": [
+        8,
+        46
+      ],
+      "in": [
+        9,
+        62
+      ],
+      "human": [
+        10
+      ],
+      "cancer": [
+        11,
+        65,
+        82
+      ],
+      "are": [
+        12,
+        24,
+        42,
+        114
+      ],
+      "poorly": [
+        13
+      ],
+      "understood.": [
+        14
+      ],
+      "Here,": [
+        15
+      ],
+      "we": [
+        16
+      ],
+      "show": [
+        17
+      ],
+      "that": [
+        18,
+        58,
+        108
+      ],
+      "monocyte": [
+        19,
+        109
+      ],
+      "subpopulation": [
+        20
+      ],
+      "distribution": [
+        21
+      ],
+      "transcriptomes": [
+        23
+      ],
+      "significantly": [
+        25
+      ],
+      "altered": [
+        26
+      ],
+      "by": [
+        27,
+        85,
+        116
+      ],
+      "the": [
+        28,
+        98
+      ],
+      "presence": [
+        29
+      ],
+      "endometrial": [
+        31,
+        38
+      ],
+      "breast": [
+        33,
+        40,
+        55,
+        64
+      ],
+      "cancer.": [
+        34
+      ],
+      "Furthermore,": [
+        35
+      ],
+      "TAMs": [
+        36,
+        80
+      ],
+      "from": [
+        37,
+        45
+      ],
+      "cancers": [
+        41
+      ],
+      "transcriptionally": [
+        43
+      ],
+      "distinct": [
+        44
+      ],
+      "their": [
+        48
+      ],
+      "respective": [
+        49
+      ],
+      "tissue-resident": [
+        50
+      ],
+      "macrophages.": [
+        51
+      ],
+      "We": [
+        52,
+        73
+      ],
+      "identified": [
+        53,
+        75
+      ],
+      "a": [
+        54
+      ],
+      "TAM": [
+        56
+      ],
+      "signature": [
+        57
+      ],
+      "is": [
+        59,
+        95
+      ],
+      "highly": [
+        60
+      ],
+      "enriched": [
+        61
+      ],
+      "aggressive": [
+        63
+      ],
+      "subtypes": [
+        66
+      ],
+      "associated": [
+        68
+      ],
+      "with": [
+        69
+      ],
+      "shorter": [
+        70
+      ],
+      "disease-specific": [
+        71
+      ],
+      "survival.": [
+        72
+      ],
+      "also": [
+        74
+      ],
+      "an": [
+        76
+      ],
+      "auto-regulatory": [
+        77
+      ],
+      "loop": [
+        78
+      ],
+      "between": [
+        79
+      ],
+      "cells": [
+        83
+      ],
+      "driven": [
+        84
+      ],
+      "tumor": [
+        86
+      ],
+      "necrosis": [
+        87
+      ],
+      "factor": [
+        88
+      ],
+      "alpha": [
+        89
+      ],
+      "involving": [
+        90
+      ],
+      "SIGLEC1": [
+        91
+      ],
+      "CCL8,": [
+        93
+      ],
+      "which": [
+        94
+      ],
+      "self-reinforcing": [
+        96
+      ],
+      "through": [
+        97
+      ],
+      "production": [
+        99
+      ],
+      "CSF1.": [
+        101
+      ],
+      "Together": [
+        102
+      ],
+      "these": [
+        103
+      ],
+      "data": [
+        104
+      ],
+      "provide": [
+        105
+      ],
+      "direct": [
+        106
+      ],
+      "evidence": [
+        107
+      ],
+      "macrophage": [
+        111
+      ],
+      "transcriptional": [
+        112
+      ],
+      "landscapes": [
+        113
+      ],
+      "perturbed": [
+        115
+      ],
+      "cancer,": [
+        117
+      ],
+      "reflecting": [
+        118
+      ],
+      "patient": [
+        119
+      ],
+      "outcomes.": [
+        120
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W3204312334",
+    "title": "Deep learning in cancer diagnosis, prognosis and treatment selection",
+    "year": 2021,
+    "citations": 897,
+    "abstract": {
+      "Deep": [
+        0
+      ],
+      "learning": [
+        1,
+        12,
+        33,
+        54,
+        96,
+        111,
+        153,
+        177,
+        195
+      ],
+      "is": [
+        2,
+        70
+      ],
+      "a": [
+        3,
+        10,
+        71,
+        201
+      ],
+      "subdiscipline": [
+        4
+      ],
+      "of": [
+        5,
+        31,
+        41,
+        52,
+        58,
+        62,
+        93,
+        150,
+        175,
+        184,
+        203,
+        215
+      ],
+      "artificial": [
+        6,
+        15
+      ],
+      "intelligence": [
+        7
+      ],
+      "that": [
+        8
+      ],
+      "uses": [
+        9
+      ],
+      "machine": [
+        11
+      ],
+      "technique": [
+        13
+      ],
+      "called": [
+        14
+      ],
+      "neural": [
+        16
+      ],
+      "networks": [
+        17
+      ],
+      "to": [
+        18,
+        104,
+        141,
+        210
+      ],
+      "extract": [
+        19
+      ],
+      "patterns": [
+        20
+      ],
+      "and": [
+        21,
+        83,
+        98,
+        120,
+        129,
+        161,
+        170,
+        188
+      ],
+      "make": [
+        22
+      ],
+      "predictions": [
+        23
+      ],
+      "from": [
+        24
+      ],
+      "large": [
+        25
+      ],
+      "data": [
+        26,
+        115,
+        136,
+        187
+      ],
+      "sets.": [
+        27
+      ],
+      "The": [
+        28
+      ],
+      "increasing": [
+        29
+      ],
+      "adoption": [
+        30
+      ],
+      "deep": [
+        32,
+        53,
+        84,
+        95,
+        110,
+        152,
+        176,
+        194,
+        216
+      ],
+      "across": [
+        34
+      ],
+      "healthcare": [
+        35
+      ],
+      "domains": [
+        36
+      ],
+      "together": [
+        37
+      ],
+      "with": [
+        38,
+        75,
+        200
+      ],
+      "the": [
+        39,
+        50,
+        56,
+        59,
+        109,
+        134,
+        167,
+        173,
+        182,
+        189
+      ],
+      "availability": [
+        40
+      ],
+      "highly": [
+        42
+      ],
+      "characterised": [
+        43
+      ],
+      "cancer": [
+        44,
+        81,
+        158
+      ],
+      "datasets": [
+        45
+      ],
+      "has": [
+        46
+      ],
+      "accelerated": [
+        47
+      ],
+      "research": [
+        48
+      ],
+      "into": [
+        49
+      ],
+      "utility": [
+        51
+      ],
+      "in": [
+        55,
+        79,
+        157,
+        178
+      ],
+      "analysis": [
+        57
+      ],
+      "complex": [
+        60
+      ],
+      "biology": [
+        61,
+        82
+      ],
+      "cancer.": [
+        63
+      ],
+      "While": [
+        64
+      ],
+      "early": [
+        65
+      ],
+      "results": [
+        66
+      ],
+      "are": [
+        67,
+        101
+      ],
+      "promising,": [
+        68
+      ],
+      "this": [
+        69,
+        87
+      ],
+      "rapidly": [
+        72
+      ],
+      "evolving": [
+        73
+      ],
+      "field": [
+        74
+      ],
+      "new": [
+        76
+      ],
+      "knowledge": [
+        77
+      ],
+      "emerging": [
+        78,
+        94
+      ],
+      "both": [
+        80
+      ],
+      "learning.": [
+        85,
+        217
+      ],
+      "In": [
+        86
+      ],
+      "review,": [
+        88
+      ],
+      "we": [
+        89,
+        198
+      ],
+      "provide": [
+        90,
+        130,
+        147
+      ],
+      "an": [
+        91
+      ],
+      "overview": [
+        92
+      ],
+      "techniques": [
+        97
+      ],
+      "how": [
+        99,
+        133,
+        151,
+        204
+      ],
+      "they": [
+        100
+      ],
+      "being": [
+        102
+      ],
+      "applied": [
+        103,
+        156
+      ],
+      "oncology.": [
+        105
+      ],
+      "We": [
+        106,
+        146,
+        164
+      ],
+      "focus": [
+        107
+      ],
+      "on": [
+        108,
+        132
+      ],
+      "applications": [
+        112
+      ],
+      "for": [
+        113,
+        172,
+        191
+      ],
+      "omics": [
+        114
+      ],
+      "types,": [
+        116
+      ],
+      "including": [
+        117,
+        181
+      ],
+      "genomic,": [
+        118
+      ],
+      "methylation": [
+        119
+      ],
+      "transcriptomic": [
+        121
+      ],
+      "data,": [
+        122
+      ],
+      "as": [
+        123,
+        125
+      ],
+      "well": [
+        124
+      ],
+      "histopathology-based": [
+        126
+      ],
+      "genomic": [
+        127
+      ],
+      "inference,": [
+        128
+      ],
+      "perspectives": [
+        131
+      ],
+      "different": [
+        135
+      ],
+      "types": [
+        137
+      ],
+      "can": [
+        138,
+        207
+      ],
+      "be": [
+        139,
+        155,
+        208
+      ],
+      "integrated": [
+        140
+      ],
+      "develop": [
+        142
+      ],
+      "decision": [
+        143
+      ],
+      "support": [
+        144
+      ],
+      "tools.": [
+        145
+      ],
+      "specific": [
+        148
+      ],
+      "examples": [
+        149
+      ],
+      "may": [
+        154
+      ],
+      "diagnosis,": [
+        159
+      ],
+      "prognosis": [
+        160
+      ],
+      "treatment": [
+        162
+      ],
+      "management.": [
+        163
+      ],
+      "also": [
+        165
+      ],
+      "assess": [
+        166
+      ],
+      "current": [
+        168,
+        205
+      ],
+      "limitations": [
+        169
+      ],
+      "challenges": [
+        171
+      ],
+      "application": [
+        174
+      ],
+      "precision": [
+        179
+      ],
+      "oncology,": [
+        180
+      ],
+      "lack": [
+        183
+      ],
+      "phenotypically": [
+        185
+      ],
+      "rich": [
+        186
+      ],
+      "need": [
+        190
+      ],
+      "more": [
+        192
+      ],
+      "explainable": [
+        193
+      ],
+      "models.": [
+        196
+      ],
+      "Finally,": [
+        197
+      ],
+      "conclude": [
+        199
+      ],
+      "discussion": [
+        202
+      ],
+      "obstacles": [
+        206
+      ],
+      "overcome": [
+        209
+      ],
+      "enable": [
+        211
+      ],
+      "future": [
+        212
+      ],
+      "clinical": [
+        213
+      ],
+      "utilisation": [
+        214
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W2108933868",
+    "title": "A community effort to assess and improve drug sensitivity prediction algorithms",
+    "year": 2014,
+    "citations": 831,
+    "abstract": null
+  },
+  {
+    "id": "https://openalex.org/W2907190362",
+    "title": "Classification of triple-negative breast cancers based on Immunogenomic profiling",
+    "year": 2018,
+    "citations": 701,
+    "abstract": {
+      "BACKGROUND:": [
+        0
+      ],
+      "Abundant": [
+        1
+      ],
+      "evidence": [
+        2
+      ],
+      "shows": [
+        3
+      ],
+      "that": [
+        4,
+        41,
+        93,
+        108
+      ],
+      "triple-negative": [
+        5
+      ],
+      "breast": [
+        6
+      ],
+      "cancer": [
+        7
+      ],
+      "(TNBC)": [
+        8
+      ],
+      "is": [
+        9
+      ],
+      "heterogeneous,": [
+        10
+      ],
+      "and": [
+        11,
+        76,
+        102,
+        106,
+        113,
+        128,
+        162,
+        172,
+        197,
+        219,
+        227,
+        236
+      ],
+      "many": [
+        12
+      ],
+      "efforts": [
+        13
+      ],
+      "have": [
+        14,
+        30
+      ],
+      "been": [
+        15
+      ],
+      "devoted": [
+        16
+      ],
+      "to": [
+        17,
+        51,
+        83,
+        139
+      ],
+      "identifying": [
+        18
+      ],
+      "TNBC": [
+        19,
+        35,
+        48,
+        58,
+        63,
+        91,
+        247,
+        258
+      ],
+      "subtypes": [
+        20,
+        92,
+        248
+      ],
+      "on": [
+        21,
+        38,
+        64,
+        250
+      ],
+      "the": [
+        22,
+        32,
+        44,
+        65,
+        68,
+        85,
+        140,
+        144,
+        224,
+        240
+      ],
+      "basis": [
+        23,
+        66
+      ],
+      "of": [
+        24,
+        34,
+        47,
+        67,
+        71,
+        175,
+        239,
+        246
+      ],
+      "genomic": [
+        25
+      ],
+      "profiling.": [
+        26
+      ],
+      "However,": [
+        27
+      ],
+      "few": [
+        28
+      ],
+      "studies": [
+        29
+      ],
+      "explored": [
+        31
+      ],
+      "classification": [
+        33,
+        110
+      ],
+      "specifically": [
+        36,
+        221
+      ],
+      "based": [
+        37,
+        249
+      ],
+      "immune": [
+        39,
+        73,
+        125,
+        130,
+        145,
+        170,
+        251
+      ],
+      "signatures": [
+        40,
+        171,
+        252
+      ],
+      "may": [
+        42
+      ],
+      "facilitate": [
+        43
+      ],
+      "optimal": [
+        45
+      ],
+      "stratification": [
+        46
+      ],
+      "patients": [
+        49
+      ],
+      "responsive": [
+        50
+      ],
+      "immunotherapy.": [
+        52
+      ],
+      "METHODS:": [
+        53
+      ],
+      "Using": [
+        54
+      ],
+      "four": [
+        55
+      ],
+      "publicly": [
+        56
+      ],
+      "available": [
+        57
+      ],
+      "genomics": [
+        59
+      ],
+      "datasets,": [
+        60
+      ],
+      "we": [
+        61,
+        94,
+        202
+      ],
+      "classified": [
+        62
+      ],
+      "immunogenomic": [
+        69
+      ],
+      "profiling": [
+        70
+      ],
+      "29": [
+        72
+      ],
+      "signatures.": [
+        74
+      ],
+      "Unsupervised": [
+        75
+      ],
+      "supervised": [
+        77
+      ],
+      "machine": [
+        78
+      ],
+      "learning": [
+        79
+      ],
+      "methods": [
+        80
+      ],
+      "were": [
+        81,
+        150
+      ],
+      "used": [
+        82
+      ],
+      "perform": [
+        84
+      ],
+      "classification.": [
+        86
+      ],
+      "RESULTS:": [
+        87
+      ],
+      "We": [
+        88
+      ],
+      "identified": [
+        89,
+        203
+      ],
+      "three": [
+        90
+      ],
+      "named": [
+        95
+      ],
+      "Immunity": [
+        96,
+        99,
+        103
+      ],
+      "High": [
+        97
+      ],
+      "(Immunity_H),": [
+        98
+      ],
+      "Medium": [
+        100
+      ],
+      "(Immunity_M),": [
+        101
+      ],
+      "Low": [
+        104
+      ],
+      "(Immunity_L)": [
+        105
+      ],
+      "demonstrated": [
+        107
+      ],
+      "this": [
+        109
+      ],
+      "was": [
+        111,
+        121
+      ],
+      "reliable": [
+        112
+      ],
+      "predictable": [
+        114
+      ],
+      "by": [
+        115,
+        123
+      ],
+      "analyzing": [
+        116
+      ],
+      "multiple": [
+        117
+      ],
+      "different": [
+        118
+      ],
+      "datasets.": [
+        119
+      ],
+      "Immunity_H": [
+        120,
+        225
+      ],
+      "characterized": [
+        122
+      ],
+      "greater": [
+        124
+      ],
+      "cell": [
+        126,
+        176,
+        184
+      ],
+      "infiltration": [
+        127
+      ],
+      "anti-tumor": [
+        129
+      ],
+      "activities,": [
+        131
+      ],
+      "as": [
+        132,
+        134
+      ],
+      "well": [
+        133
+      ],
+      "better": [
+        135
+      ],
+      "survival": [
+        136
+      ],
+      "prognosis": [
+        137
+      ],
+      "compared": [
+        138
+      ],
+      "other": [
+        141
+      ],
+      "subtypes.": [
+        142
+      ],
+      "Besides": [
+        143
+      ],
+      "signatures,": [
+        146
+      ],
+      "some": [
+        147
+      ],
+      "cancer-associated": [
+        148
+      ],
+      "pathways": [
+        149
+      ],
+      "hyperactivated": [
+        151
+      ],
+      "in": [
+        152,
+        223
+      ],
+      "Immunity_H,": [
+        153
+      ],
+      "including": [
+        154
+      ],
+      "apoptosis,": [
+        155
+      ],
+      "calcium": [
+        156
+      ],
+      "signaling,": [
+        157,
+        159,
+        161,
+        179
+      ],
+      "MAPK": [
+        158
+      ],
+      "PI3K-Akt": [
+        160
+      ],
+      "RAS": [
+        163
+      ],
+      "signaling.": [
+        164
+      ],
+      "In": [
+        165
+      ],
+      "contrast,": [
+        166
+      ],
+      "Immunity_L": [
+        167,
+        241
+      ],
+      "presented": [
+        168
+      ],
+      "depressed": [
+        169
+      ],
+      "increased": [
+        173
+      ],
+      "activation": [
+        174
+      ],
+      "cycle,": [
+        177
+      ],
+      "Hippo": [
+        178
+      ],
+      "DNA": [
+        180
+      ],
+      "replication,": [
+        181
+      ],
+      "mismatch": [
+        182
+      ],
+      "repair,": [
+        183
+      ],
+      "adhesion": [
+        185
+      ],
+      "molecule": [
+        186
+      ],
+      "binding,": [
+        187
+      ],
+      "spliceosome,": [
+        188
+      ],
+      "adherens": [
+        189
+      ],
+      "junction": [
+        190
+      ],
+      "function,": [
+        191
+      ],
+      "pyrimidine": [
+        192
+      ],
+      "metabolism,": [
+        193
+      ],
+      "glycosylphosphatidylinositol": [
+        194
+      ],
+      "(GPI)-anchor": [
+        195
+      ],
+      "biosynthesis,": [
+        196
+      ],
+      "RNA": [
+        198
+      ],
+      "polymerase": [
+        199
+      ],
+      "pathways.": [
+        200
+      ],
+      "Furthermore,": [
+        201
+      ],
+      "a": [
+        204,
+        228
+      ],
+      "gene": [
+        205
+      ],
+      "co-expression": [
+        206
+      ],
+      "subnetwork": [
+        207,
+        229
+      ],
+      "centered": [
+        208,
+        230
+      ],
+      "around": [
+        209,
+        231
+      ],
+      "five": [
+        210
+      ],
+      "transcription": [
+        211
+      ],
+      "factor": [
+        212
+      ],
+      "(TF)": [
+        213
+      ],
+      "genes": [
+        214,
+        234
+      ],
+      "(CORO1A,": [
+        215
+      ],
+      "STAT4,": [
+        216
+      ],
+      "BCL11B,": [
+        217
+      ],
+      "ZNF831,": [
+        218
+      ],
+      "EOMES)": [
+        220
+      ],
+      "significant": [
+        222
+      ],
+      "subtype": [
+        226
+      ],
+      "two": [
+        232
+      ],
+      "TF": [
+        233
+      ],
+      "(IRF8": [
+        235
+      ],
+      "SPI1)": [
+        237
+      ],
+      "characteristic": [
+        238
+      ],
+      "subtype.": [
+        242
+      ],
+      "CONCLUSIONS:": [
+        243
+      ],
+      "The": [
+        244
+      ],
+      "identification": [
+        245
+      ],
+      "has": [
+        253
+      ],
+      "potential": [
+        254
+      ],
+      "clinical": [
+        255
+      ],
+      "implications": [
+        256
+      ],
+      "for": [
+        257
+      ],
+      "treatment.": [
+        259
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W2789172526",
+    "title": "DeepHit: A Deep Learning Approach to Survival Analysis With Competing Risks",
+    "year": 2018,
+    "citations": 582,
+    "abstract": {
+      "Survival": [
+        0
+      ],
+      "analysis": [
+        1
+      ],
+      "(time-to-event": [
+        2
+      ],
+      "analysis)": [
+        3
+      ],
+      "is": [
+        4,
+        20,
+        170
+      ],
+      "widely": [
+        5
+      ],
+      "used": [
+        6
+      ],
+      "in": [
+        7,
+        167
+      ],
+      "economics": [
+        8
+      ],
+      "and": [
+        9,
+        13,
+        28,
+        76,
+        82,
+        89,
+        143,
+        153,
+        186,
+        194
+      ],
+      "finance,": [
+        10
+      ],
+      "engineering,": [
+        11
+      ],
+      "medicine": [
+        12
+      ],
+      "many": [
+        14
+      ],
+      "other": [
+        15
+      ],
+      "areas.": [
+        16
+      ],
+      "A": [
+        17
+      ],
+      "fundamental": [
+        18
+      ],
+      "problem": [
+        19,
+        42
+      ],
+      "to": [
+        21,
+        69,
+        117,
+        127
+      ],
+      "understand": [
+        22
+      ],
+      "the": [
+        23,
+        26,
+        29,
+        36,
+        41,
+        45,
+        49,
+        62,
+        71,
+        74,
+        77,
+        80,
+        85,
+        90,
+        129,
+        139,
+        146,
+        149,
+        182
+      ],
+      "relationship": [
+        24,
+        72,
+        86,
+        150
+      ],
+      "between": [
+        25,
+        73,
+        87,
+        151
+      ],
+      "covariates": [
+        27,
+        75,
+        88,
+        152
+      ],
+      "(distribution": [
+        30
+      ],
+      "of)": [
+        31
+      ],
+      "survival": [
+        32,
+        46,
+        118,
+        132
+      ],
+      "times(times-to-event).": [
+        33
+      ],
+      "Much": [
+        34
+      ],
+      "of": [
+        35,
+        53,
+        79,
+        92,
+        131,
+        176,
+        184
+      ],
+      "previous": [
+        37,
+        99,
+        179,
+        200
+      ],
+      "work": [
+        38
+      ],
+      "has": [
+        39
+      ],
+      "approached": [
+        40
+      ],
+      "by": [
+        43
+      ],
+      "viewing": [
+        44
+      ],
+      "time": [
+        47,
+        52
+      ],
+      "as": [
+        48
+      ],
+      "first": [
+        50,
+        93
+      ],
+      "hitting": [
+        51,
+        94
+      ],
+      "a": [
+        54,
+        58,
+        113,
+        123
+      ],
+      "stochastic": [
+        55,
+        64,
+        141
+      ],
+      "process,": [
+        56,
+        65
+      ],
+      "assuming": [
+        57
+      ],
+      "specific": [
+        59
+      ],
+      "form": [
+        60
+      ],
+      "for": [
+        61,
+        145
+      ],
+      "underlying": [
+        63,
+        140
+      ],
+      "using": [
+        66
+      ],
+      "available": [
+        67
+      ],
+      "data": [
+        68
+      ],
+      "learn": [
+        70,
+        128
+      ],
+      "parameters": [
+        78
+      ],
+      "model,": [
+        81
+      ],
+      "then": [
+        83
+      ],
+      "deducing": [
+        84
+      ],
+      "distribution": [
+        91,
+        130
+      ],
+      "times": [
+        95,
+        133
+      ],
+      "(the": [
+        96
+      ],
+      "risk).": [
+        97
+      ],
+      "However,": [
+        98
+      ],
+      "models": [
+        100,
+        180
+      ],
+      "rely": [
+        101
+      ],
+      "on": [
+        102,
+        181
+      ],
+      "strong": [
+        103
+      ],
+      "parametric": [
+        104
+      ],
+      "assumptions": [
+        105,
+        137
+      ],
+      "that": [
+        106,
+        121,
+        148,
+        190
+      ],
+      "are": [
+        107
+      ],
+      "often": [
+        108
+      ],
+      "violated.": [
+        109
+      ],
+      "This": [
+        110
+      ],
+      "paper": [
+        111
+      ],
+      "proposes": [
+        112
+      ],
+      "very": [
+        114
+      ],
+      "different": [
+        115
+      ],
+      "approach": [
+        116
+      ],
+      "analysis,": [
+        119
+      ],
+      "DeepHit,": [
+        120
+      ],
+      "uses": [
+        122
+      ],
+      "deep": [
+        124
+      ],
+      "neural": [
+        125
+      ],
+      "network": [
+        126
+      ],
+      "directly.DeepHit": [
+        134
+      ],
+      "makes": [
+        135
+      ],
+      "no": [
+        136
+      ],
+      "about": [
+        138
+      ],
+      "process": [
+        142
+      ],
+      "allows": [
+        144
+      ],
+      "possibility": [
+        147
+      ],
+      "risk(s)": [
+        154
+      ],
+      "changes": [
+        155
+      ],
+      "over": [
+        156,
+        199
+      ],
+      "time.": [
+        157
+      ],
+      "Most": [
+        158
+      ],
+      "importantly,": [
+        159
+      ],
+      "DeepHit": [
+        160,
+        191
+      ],
+      "smoothly": [
+        161
+      ],
+      "handles": [
+        162
+      ],
+      "competing": [
+        163
+      ],
+      "risks;": [
+        164
+      ],
+      "i.e.": [
+        165
+      ],
+      "settings": [
+        166
+      ],
+      "which": [
+        168
+      ],
+      "there": [
+        169
+      ],
+      "more": [
+        171
+      ],
+      "than": [
+        172
+      ],
+      "one": [
+        173
+      ],
+      "possible": [
+        174
+      ],
+      "event": [
+        175
+      ],
+      "interest.Comparisons": [
+        177
+      ],
+      "with": [
+        178
+      ],
+      "basis": [
+        183
+      ],
+      "real": [
+        185
+      ],
+      "synthetic": [
+        187
+      ],
+      "datasets": [
+        188
+      ],
+      "demonstrate": [
+        189
+      ],
+      "achieves": [
+        192
+      ],
+      "large": [
+        193
+      ],
+      "statistically": [
+        195
+      ],
+      "significant": [
+        196
+      ],
+      "performance": [
+        197
+      ],
+      "improvements": [
+        198
+      ],
+      "state-of-the-art": [
+        201
+      ],
+      "methods.": [
+        202
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W4224284036",
+    "title": "[Retracted] Global Increase in Breast Cancer Incidence: Risk Factors and Preventive Measures",
+    "year": 2022,
+    "citations": 545,
+    "abstract": {
+      "Breast": [
+        0,
+        52,
+        74,
+        85
+      ],
+      "cancer": [
+        1,
+        21,
+        41,
+        44,
+        53,
+        75,
+        86,
+        118,
+        129,
+        146,
+        153
+      ],
+      "is": [
+        2,
+        54
+      ],
+      "a": [
+        3
+      ],
+      "global": [
+        4
+      ],
+      "cause": [
+        5
+      ],
+      "for": [
+        6,
+        144,
+        162
+      ],
+      "concern": [
+        7
+      ],
+      "owing": [
+        8
+      ],
+      "to": [
+        9,
+        46,
+        112,
+        148,
+        159
+      ],
+      "its": [
+        10
+      ],
+      "high": [
+        11
+      ],
+      "incidence": [
+        12
+      ],
+      "around": [
+        13
+      ],
+      "the": [
+        14,
+        24,
+        36,
+        71,
+        89,
+        114,
+        122,
+        150,
+        163
+      ],
+      "world.": [
+        15
+      ],
+      "The": [
+        16,
+        31
+      ],
+      "alarming": [
+        17
+      ],
+      "increase": [
+        18
+      ],
+      "in": [
+        19,
+        127
+      ],
+      "breast": [
+        20,
+        117,
+        128,
+        145,
+        152,
+        167
+      ],
+      "cases": [
+        22
+      ],
+      "emphasizes": [
+        23,
+        88
+      ],
+      "management": [
+        25,
+        32,
+        165
+      ],
+      "of": [
+        26,
+        116,
+        166
+      ],
+      "disease": [
+        27,
+        119
+      ],
+      "at": [
+        28,
+        57
+      ],
+      "multiple": [
+        29
+      ],
+      "levels.": [
+        30
+      ],
+      "should": [
+        33
+      ],
+      "start": [
+        34
+      ],
+      "from": [
+        35
+      ],
+      "beginning": [
+        37
+      ],
+      "that": [
+        38,
+        93,
+        125,
+        157
+      ],
+      "includes": [
+        39
+      ],
+      "stringent": [
+        40
+      ],
+      "screening": [
+        42
+      ],
+      "or": [
+        43
+      ],
+      "registry": [
+        45
+      ],
+      "effective": [
+        47
+      ],
+      "diagnostic": [
+        48
+      ],
+      "and": [
+        49,
+        64,
+        98,
+        107,
+        120,
+        140,
+        155
+      ],
+      "treatment": [
+        50
+      ],
+      "strategies.": [
+        51
+      ],
+      "highly": [
+        55
+      ],
+      "heterogeneous": [
+        56
+      ],
+      "morphology": [
+        58
+      ],
+      "as": [
+        59,
+        61,
+        104
+      ],
+      "well": [
+        60
+      ],
+      "molecular": [
+        62,
+        72,
+        91
+      ],
+      "levels": [
+        63
+      ],
+      "needs": [
+        65
+      ],
+      "different": [
+        66,
+        81
+      ],
+      "therapeutic": [
+        67,
+        123
+      ],
+      "regimens": [
+        68
+      ],
+      "based": [
+        69
+      ],
+      "on": [
+        70
+      ],
+      "subtype.": [
+        73
+      ],
+      "patients": [
+        76
+      ],
+      "with": [
+        77
+      ],
+      "respective": [
+        78
+      ],
+      "subtype": [
+        79
+      ],
+      "have": [
+        80,
+        135
+      ],
+      "clinical": [
+        82
+      ],
+      "outcome": [
+        83
+      ],
+      "prognoses.": [
+        84
+      ],
+      "heterogeneity": [
+        87
+      ],
+      "advanced": [
+        90,
+        141
+      ],
+      "testing": [
+        92
+      ],
+      "will": [
+        94
+      ],
+      "help": [
+        95,
+        111
+      ],
+      "on-time": [
+        96
+      ],
+      "diagnosis": [
+        97,
+        147
+      ],
+      "improved": [
+        99
+      ],
+      "survival.": [
+        100
+      ],
+      "Emerging": [
+        101
+      ],
+      "fields": [
+        102
+      ],
+      "such": [
+        103
+      ],
+      "liquid": [
+        105
+      ],
+      "biopsy": [
+        106
+      ],
+      "artificial": [
+        108
+      ],
+      "intelligence": [
+        109
+      ],
+      "would": [
+        110
+      ],
+      "under": [
+        113
+      ],
+      "complexity": [
+        115
+      ],
+      "decide": [
+        121
+      ],
+      "regimen": [
+        124
+      ],
+      "helps": [
+        126
+      ],
+      "management.": [
+        130
+      ],
+      "In": [
+        131
+      ],
+      "this": [
+        132
+      ],
+      "review,": [
+        133
+      ],
+      "we": [
+        134
+      ],
+      "discussed": [
+        136
+      ],
+      "various": [
+        137
+      ],
+      "risk": [
+        138
+      ],
+      "factors": [
+        139
+      ],
+      "technology": [
+        142
+      ],
+      "available": [
+        143
+      ],
+      "combat": [
+        149
+      ],
+      "worst": [
+        151
+      ],
+      "status": [
+        154
+      ],
+      "areas": [
+        156
+      ],
+      "need": [
+        158
+      ],
+      "be": [
+        160
+      ],
+      "focused": [
+        161
+      ],
+      "better": [
+        164
+      ],
+      "cancer.": [
+        168
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W2889213939",
+    "title": "Unravelling subclonal heterogeneity and aggressive disease states in TNBC through single-cell RNA-seq",
+    "year": 2018,
+    "citations": 514,
+    "abstract": {
+      "Triple-negative": [
+        0
+      ],
+      "breast": [
+        1
+      ],
+      "cancer": [
+        2
+      ],
+      "(TNBC)": [
+        3
+      ],
+      "is": [
+        4,
+        43
+      ],
+      "an": [
+        5
+      ],
+      "aggressive": [
+        6
+      ],
+      "subtype": [
+        7
+      ],
+      "characterized": [
+        8,
+        96
+      ],
+      "by": [
+        9,
+        79,
+        98
+      ],
+      "extensive": [
+        10
+      ],
+      "intratumoral": [
+        11
+      ],
+      "heterogeneity.": [
+        12
+      ],
+      "To": [
+        13
+      ],
+      "investigate": [
+        14
+      ],
+      "the": [
+        15,
+        60,
+        128
+      ],
+      "underlying": [
+        16
+      ],
+      "biology,": [
+        17
+      ],
+      "we": [
+        18,
+        31
+      ],
+      "conducted": [
+        19
+      ],
+      "single-cell": [
+        20
+      ],
+      "RNA-sequencing": [
+        21
+      ],
+      "(scRNA-seq)": [
+        22
+      ],
+      "of": [
+        23,
+        36,
+        50,
+        64,
+        68,
+        75,
+        90,
+        100
+      ],
+      ">1500": [
+        24
+      ],
+      "cells": [
+        25,
+        77
+      ],
+      "from": [
+        26
+      ],
+      "six": [
+        27
+      ],
+      "primary": [
+        28
+      ],
+      "TNBC.": [
+        29
+      ],
+      "Here,": [
+        30
+      ],
+      "show": [
+        32
+      ],
+      "that": [
+        33,
+        57
+      ],
+      "intercellular": [
+        34
+      ],
+      "heterogeneity": [
+        35,
+        130
+      ],
+      "gene": [
+        37,
+        61,
+        69
+      ],
+      "expression": [
+        38,
+        62,
+        70
+      ],
+      "programs": [
+        39
+      ],
+      "within": [
+        40
+      ],
+      "each": [
+        41
+      ],
+      "tumor": [
+        42
+      ],
+      "variable": [
+        44
+      ],
+      "and": [
+        45,
+        93,
+        95,
+        103,
+        131,
+        139
+      ],
+      "largely": [
+        46
+      ],
+      "correlates": [
+        47
+      ],
+      "with": [
+        48,
+        87,
+        134
+      ],
+      "clonality": [
+        49
+      ],
+      "inferred": [
+        51
+      ],
+      "genomic": [
+        52,
+        135
+      ],
+      "copy": [
+        53
+      ],
+      "number": [
+        54
+      ],
+      "changes,": [
+        55
+      ],
+      "suggesting": [
+        56
+      ],
+      "genotype": [
+        58
+      ],
+      "drives": [
+        59
+      ],
+      "phenotype": [
+        63
+      ],
+      "individual": [
+        65
+      ],
+      "subpopulations.": [
+        66
+      ],
+      "Clustering": [
+        67
+      ],
+      "profiles": [
+        71
+      ],
+      "identified": [
+        72
+      ],
+      "distinct": [
+        73
+      ],
+      "subgroups": [
+        74
+      ],
+      "malignant": [
+        76
+      ],
+      "shared": [
+        78
+      ],
+      "multiple": [
+        80,
+        88
+      ],
+      "tumors,": [
+        81
+      ],
+      "including": [
+        82
+      ],
+      "a": [
+        83,
+        121
+      ],
+      "single": [
+        84
+      ],
+      "subpopulation": [
+        85,
+        113
+      ],
+      "associated": [
+        86,
+        104
+      ],
+      "signatures": [
+        89
+      ],
+      "treatment": [
+        91
+      ],
+      "resistance": [
+        92
+      ],
+      "metastasis,": [
+        94
+      ],
+      "functionally": [
+        97
+      ],
+      "activation": [
+        99
+      ],
+      "glycosphingolipid": [
+        101
+      ],
+      "metabolism": [
+        102
+      ],
+      "innate": [
+        105
+      ],
+      "immunity": [
+        106
+      ],
+      "pathways.": [
+        107
+      ],
+      "A": [
+        108
+      ],
+      "novel": [
+        109
+      ],
+      "signature": [
+        110
+      ],
+      "defining": [
+        111
+      ],
+      "this": [
+        112,
+        125,
+        148
+      ],
+      "predicts": [
+        114
+      ],
+      "long-term": [
+        115
+      ],
+      "outcomes": [
+        116,
+        146
+      ],
+      "for": [
+        117
+      ],
+      "TNBC": [
+        118
+      ],
+      "patients": [
+        119
+      ],
+      "in": [
+        120,
+        137,
+        147
+      ],
+      "large": [
+        122
+      ],
+      "cohort.": [
+        123
+      ],
+      "Collectively,": [
+        124
+      ],
+      "analysis": [
+        126
+      ],
+      "reveals": [
+        127
+      ],
+      "functional": [
+        129
+      ],
+      "its": [
+        132
+      ],
+      "association": [
+        133
+      ],
+      "evolution": [
+        136
+      ],
+      "TNBC,": [
+        138
+      ],
+      "uncovers": [
+        140
+      ],
+      "unanticipated": [
+        141
+      ],
+      "biological": [
+        142
+      ],
+      "principles": [
+        143
+      ],
+      "dictating": [
+        144
+      ],
+      "poor": [
+        145
+      ],
+      "disease.": [
+        149
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W3009535750",
+    "title": "The Application of Deep Learning in Cancer Prognosis Prediction",
+    "year": 2020,
+    "citations": 384,
+    "abstract": {
+      "Deep": [
+        0,
+        180
+      ],
+      "learning": [
+        1,
+        83,
+        172,
+        181,
+        211,
+        250
+      ],
+      "has": [
+        2,
+        182,
+        215
+      ],
+      "been": [
+        3,
+        183,
+        216
+      ],
+      "applied": [
+        4
+      ],
+      "to": [
+        5,
+        34,
+        47,
+        51,
+        89,
+        145,
+        153,
+        173,
+        185,
+        218
+      ],
+      "many": [
+        6
+      ],
+      "areas": [
+        7
+      ],
+      "in": [
+        8,
+        107,
+        114,
+        122,
+        212,
+        243
+      ],
+      "health": [
+        9
+      ],
+      "care,": [
+        10
+      ],
+      "including": [
+        11,
+        235
+      ],
+      "imaging": [
+        12
+      ],
+      "diagnosis,": [
+        13
+      ],
+      "digital": [
+        14
+      ],
+      "pathology,": [
+        15
+      ],
+      "prediction": [
+        16,
+        59,
+        199
+      ],
+      "of": [
+        17,
+        23,
+        38,
+        41,
+        56,
+        65,
+        70,
+        77,
+        101,
+        110,
+        130,
+        205,
+        209,
+        232
+      ],
+      "hospital": [
+        18
+      ],
+      "admission,": [
+        19
+      ],
+      "drug": [
+        20
+      ],
+      "design,": [
+        21
+      ],
+      "classification": [
+        22
+      ],
+      "cancer": [
+        24,
+        42,
+        57,
+        66,
+        91,
+        155,
+        177,
+        213,
+        244,
+        254
+      ],
+      "and": [
+        25,
+        44,
+        46,
+        74,
+        81,
+        104,
+        127,
+        139,
+        150,
+        195,
+        240
+      ],
+      "stromal": [
+        26
+      ],
+      "cells,": [
+        27
+      ],
+      "doctor": [
+        28
+      ],
+      "assistance,": [
+        29
+      ],
+      "etc.": [
+        30
+      ],
+      "Cancer": [
+        31
+      ],
+      "prognosis": [
+        32,
+        58,
+        92,
+        156,
+        178,
+        214
+      ],
+      "is": [
+        33,
+        97
+      ],
+      "estimate": [
+        35
+      ],
+      "the": [
+        36,
+        52,
+        75,
+        86,
+        108,
+        119,
+        128,
+        164,
+        230
+      ],
+      "fate": [
+        37
+      ],
+      "cancer,": [
+        39
+      ],
+      "probabilities": [
+        40
+      ],
+      "recurrence": [
+        43
+      ],
+      "progression,": [
+        45
+      ],
+      "provide": [
+        48
+      ],
+      "survival": [
+        49
+      ],
+      "estimation": [
+        50
+      ],
+      "patients.": [
+        53,
+        67
+      ],
+      "The": [
+        54,
+        68,
+        207
+      ],
+      "accuracy": [
+        55
+      ],
+      "will": [
+        60
+      ],
+      "greatly": [
+        61
+      ],
+      "benefit": [
+        62
+      ],
+      "clinical": [
+        63,
+        241
+      ],
+      "management": [
+        64
+      ],
+      "improvement": [
+        69
+      ],
+      "biomedical": [
+        71
+      ],
+      "translational": [
+        72
+      ],
+      "research": [
+        73
+      ],
+      "application": [
+        76,
+        208
+      ],
+      "advanced": [
+        78
+      ],
+      "statistical": [
+        79
+      ],
+      "analysis": [
+        80
+      ],
+      "machine": [
+        82
+      ],
+      "methods": [
+        84
+      ],
+      "are": [
+        85
+      ],
+      "driving": [
+        87
+      ],
+      "forces": [
+        88
+      ],
+      "improve": [
+        90,
+        253
+      ],
+      "prediction.": [
+        93,
+        179
+      ],
+      "Recent": [
+        94
+      ],
+      "years,": [
+        95
+      ],
+      "there": [
+        96
+      ],
+      "a": [
+        98,
+        187
+      ],
+      "significant": [
+        99
+      ],
+      "increase": [
+        100
+      ],
+      "computational": [
+        102
+      ],
+      "power": [
+        103
+      ],
+      "rapid": [
+        105
+      ],
+      "advancement": [
+        106
+      ],
+      "technology": [
+        109
+      ],
+      "artificial": [
+        111
+      ],
+      "intelligence,": [
+        112
+      ],
+      "particularly": [
+        113
+      ],
+      "deep": [
+        115,
+        171,
+        210,
+        249
+      ],
+      "learning.": [
+        116
+      ],
+      "In": [
+        117,
+        159
+      ],
+      "addition,": [
+        118
+      ],
+      "cost": [
+        120
+      ],
+      "reduction": [
+        121
+      ],
+      "large": [
+        123,
+        203
+      ],
+      "scale": [
+        124
+      ],
+      "next-generation": [
+        125
+      ],
+      "sequencing,": [
+        126
+      ],
+      "availability": [
+        129
+      ],
+      "such": [
+        131,
+        226
+      ],
+      "data": [
+        132,
+        193,
+        239
+      ],
+      "through": [
+        133
+      ],
+      "open": [
+        134
+      ],
+      "source": [
+        135
+      ],
+      "databases": [
+        136
+      ],
+      "(e.g.,": [
+        137
+      ],
+      "TCGA": [
+        138
+      ],
+      "GEO": [
+        140
+      ],
+      "databases)": [
+        141
+      ],
+      "offer": [
+        142
+      ],
+      "us": [
+        143
+      ],
+      "opportunities": [
+        144
+      ],
+      "possibly": [
+        146
+      ],
+      "build": [
+        147,
+        174
+      ],
+      "more": [
+        148,
+        157,
+        188,
+        197
+      ],
+      "powerful": [
+        149
+      ],
+      "accurate": [
+        151,
+        198
+      ],
+      "models": [
+        152,
+        175
+      ],
+      "predict": [
+        154
+      ],
+      "accurately.": [
+        158
+      ],
+      "this": [
+        160
+      ],
+      "review,": [
+        161
+      ],
+      "we": [
+        162,
+        246
+      ],
+      "reviewed": [
+        163
+      ],
+      "most": [
+        165
+      ],
+      "recent": [
+        166
+      ],
+      "published": [
+        167
+      ],
+      "works": [
+        168
+      ],
+      "that": [
+        169,
+        248
+      ],
+      "used": [
+        170
+      ],
+      "for": [
+        176
+      ],
+      "suggested": [
+        184
+      ],
+      "be": [
+        186,
+        219
+      ],
+      "generic": [
+        189
+      ],
+      "model,": [
+        190
+      ],
+      "requires": [
+        191
+      ],
+      "less": [
+        192
+      ],
+      "engineering,": [
+        194
+      ],
+      "achieves": [
+        196
+      ],
+      "when": [
+        200
+      ],
+      "working": [
+        201
+      ],
+      "with": [
+        202
+      ],
+      "amounts": [
+        204
+      ],
+      "data.": [
+        206
+      ],
+      "shown": [
+        217
+      ],
+      "equivalent": [
+        220
+      ],
+      "or": [
+        221
+      ],
+      "better": [
+        222
+      ],
+      "than": [
+        223
+      ],
+      "current": [
+        224
+      ],
+      "approaches,": [
+        225
+      ],
+      "as": [
+        227
+      ],
+      "Cox-PH.": [
+        228
+      ],
+      "With": [
+        229
+      ],
+      "burst": [
+        231
+      ],
+      "multi-omics": [
+        233
+      ],
+      "data,": [
+        234,
+        237
+      ],
+      "genomics": [
+        236
+      ],
+      "transcriptomics": [
+        238
+      ],
+      "information": [
+        242
+      ],
+      "studies,": [
+        245
+      ],
+      "believe": [
+        247
+      ],
+      "would": [
+        251
+      ],
+      "potentially": [
+        252
+      ],
+      "prognosis.": [
+        255
+      ]
+    }
+  },
+  {
+    "id": "https://openalex.org/W2479420012",
+    "title": "Spatial Heterogeneity in the Tumor Microenvironment",
+    "year": 2016,
+    "citations": 338,
+    "abstract": {
+      "Recent": [
+        0
+      ],
+      "developments": [
+        1
+      ],
+      "in": [
+        2,
+        88
+      ],
+      "studies": [
+        3,
+        116
+      ],
+      "of": [
+        4,
+        22,
+        55,
+        69,
+        86,
+        96,
+        109,
+        117
+      ],
+      "tumor": [
+        5,
+        24,
+        121
+      ],
+      "heterogeneity": [
+        6,
+        49
+      ],
+      "have": [
+        7,
+        80
+      ],
+      "provoked": [
+        8
+      ],
+      "new": [
+        9,
+        136
+      ],
+      "thoughts": [
+        10
+      ],
+      "on": [
+        11,
+        26,
+        115,
+        134
+      ],
+      "cancer": [
+        12,
+        27,
+        104
+      ],
+      "management.": [
+        13
+      ],
+      "There": [
+        14
+      ],
+      "is": [
+        15
+      ],
+      "a": [
+        16,
+        51
+      ],
+      "desperate": [
+        17
+      ],
+      "need": [
+        18
+      ],
+      "to": [
+        19,
+        42,
+        103
+      ],
+      "understand": [
+        20
+      ],
+      "influence": [
+        21
+      ],
+      "the": [
+        23,
+        56,
+        75,
+        94,
+        130
+      ],
+      "microenvironment": [
+        25
+      ],
+      "development": [
+        28
+      ],
+      "and": [
+        29,
+        33,
+        98,
+        120,
+        124
+      ],
+      "evolution.": [
+        30
+      ],
+      "Applying": [
+        31
+      ],
+      "principles": [
+        32
+      ],
+      "quantitative": [
+        34
+      ],
+      "methods": [
+        35
+      ],
+      "from": [
+        36,
+        101
+      ],
+      "ecology": [
+        37,
+        102
+      ],
+      "can": [
+        38,
+        65
+      ],
+      "suggest": [
+        39
+      ],
+      "novel": [
+        40
+      ],
+      "solutions": [
+        41
+      ],
+      "fulfil": [
+        43
+      ],
+      "this": [
+        44
+      ],
+      "need.": [
+        45
+      ],
+      "We": [
+        46,
+        113
+      ],
+      "discuss": [
+        47
+      ],
+      "spatial": [
+        48,
+        67,
+        84,
+        111
+      ],
+      "as": [
+        50
+      ],
+      "fundamental": [
+        52
+      ],
+      "biological": [
+        53
+      ],
+      "feature": [
+        54
+      ],
+      "microenvironment,": [
+        57
+      ],
+      "which": [
+        58
+      ],
+      "has": [
+        59,
+        92
+      ],
+      "been": [
+        60,
+        81
+      ],
+      "largely": [
+        61
+      ],
+      "ignored.": [
+        62
+      ],
+      "Histological": [
+        63
+      ],
+      "samples": [
+        64
+      ],
+      "provide": [
+        66
+      ],
+      "context": [
+        68
+      ],
+      "diverse": [
+        70
+      ],
+      "cell": [
+        71
+      ],
+      "types": [
+        72
+      ],
+      "coexisting": [
+        73
+      ],
+      "within": [
+        74
+      ],
+      "microenvironment.": [
+        76
+      ],
+      "Advanced": [
+        77
+      ],
+      "computer-vision": [
+        78
+      ],
+      "techniques": [
+        79
+      ],
+      "developed": [
+        82
+      ],
+      "for": [
+        83,
+        128
+      ],
+      "mapping": [
+        85
+      ],
+      "cells": [
+        87
+      ],
+      "histological": [
+        89
+      ],
+      "samples.": [
+        90
+      ],
+      "This": [
+        91
+      ],
+      "enabled": [
+        93
+      ],
+      "applications": [
+        95
+      ],
+      "experimental": [
+        97
+      ],
+      "analytical": [
+        99
+      ],
+      "tools": [
+        100
+      ],
+      "research,": [
+        105
+      ],
+      "generating": [
+        106
+      ],
+      "system-level": [
+        107
+      ],
+      "knowledge": [
+        108
+      ],
+      "microenvironmental": [
+        110
+      ],
+      "heterogeneity.": [
+        112
+      ],
+      "focus": [
+        114
+      ],
+      "immune": [
+        118
+      ],
+      "infiltrate": [
+        119
+      ],
+      "resource": [
+        122
+      ],
+      "distribution,": [
+        123
+      ],
+      "highlight": [
+        125
+      ],
+      "statistical": [
+        126
+      ],
+      "approaches": [
+        127
+      ],
+      "addressing": [
+        129
+      ],
+      "emerging": [
+        131
+      ],
+      "challenges": [
+        132
+      ],
+      "based": [
+        133
+      ],
+      "these": [
+        135
+      ],
+      "approaches.": [
+        137
+      ]
+    }
+  }
+]

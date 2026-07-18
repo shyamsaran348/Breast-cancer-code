@@ -1,0 +1,641 @@
+PROJECT SYNOPSIS — VERSION 2.0 (REVISED)
+An Explainable Multi-Task Deep Learning Framework for Personalized Breast Cancer Prognosis
+All critical flaws corrected | Architecture upgraded | Ready for implementation
+
+REVISION CHANGELOG
+This version addresses all critical and significant flaws identified in the review. Changes are marked throughout the document with colored boxes: red boxes indicate fixes to existing flaws, green boxes indicate new additions.
+
+#
+Severity
+Issue
+Status
+1
+CRITICAL
+PAM50 data leakage (input + output)
+FIXED
+2
+CRITICAL
+Survival head architecturally wrong
+FIXED
+3
+CRITICAL
+Quantile normalization leaks TCGA
+FIXED
+4
+SIGNIFICANT
+No clinical baseline comparison
+FIXED
+5
+SIGNIFICANT
+Subtype class imbalance unaddressed
+FIXED
+6
+SIGNIFICANT
+Loss weights hand-tuned, no ablation
+FIXED
+7
+SIGNIFICANT
+SHAP explainer unspecified
+FIXED
+8
+SIGNIFICANT
+Separate modality encoders missing
+ADDED
+9
+MODERATE
+Uncertainty quantification missing
+ADDED
+10
+MODERATE
+Fairness analysis missing
+ADDED
+11
+MODERATE
+Healthcare cost claims overblown
+REMOVED
+
+1. EXECUTIVE SUMMARY
+This project develops a novel explainable multi-task deep learning framework that simultaneously predicts three interconnected breast cancer outcomes using integrated clinical and genomic data. Version 2.0 corrects critical architectural flaws from the original design.
+
+Project Scope: Master's level flagship research
+Target Journal: Scientific Reports (Nature Portfolio, IF: 3.9)
+Data: 3,606 patients (METABRIC + TCGA-BRCA)
+Timeline: 5-8 months
+Status: Feasible — architecture finalized, flaws resolved
+
+Three Prediction Tasks (Revised)
+Task
+Prediction Target
+Output
+Loss Function
+Task 1
+5-year recurrence risk
+Probability 0-1 (Sigmoid)
+Binary cross-entropy
+Task 2
+Survival (time-to-event)
+Cox risk score (scalar)
+Cox partial likelihood
+Task 3
+IHC-based subtype (not PAM50)
+5-class Softmax
+Categorical cross-entropy
+
+2. RESEARCH PROBLEM & MOTIVATION
+2.1 Clinical Challenge
+Breast cancer prognosis remains imprecise. Approximately 40% of early-stage patients experience recurrence despite treatment. Current tools — OncotypeDx, Mammaprint, NPI — each address one outcome in isolation and either lack genomic depth or lack explainability.
+
+This framework addresses three clinically distinct questions in a single model:
+	•	"What is this patient's 5-year recurrence risk?" — Task 1: Recurrence prediction
+	•	"How long is this patient likely to survive?" — Task 2: Survival time-to-event prediction
+	•	"What is this patient's molecular subtype for treatment selection?" — Task 3: IHC subtype classification
+
+2.2 Research Gaps Addressed
+	•	Single-outcome prediction (no existing tool predicts all three simultaneously)
+	•	Clinical data alone — missing genomic context
+	•	Genomic data alone — missing treatment response context
+	•	No external validation in most published models (same-dataset train/test)
+	•	Black-box predictions — doctors cannot understand why the model predicts X
+
+3. NOVELTY & INNOVATION
+Aspect
+Novelty Level
+Justification
+Multi-task learning for BC prognosis
+Medium
+Method exists; underused with this task combination
+Separate clinical + genomic encoders
+Medium-High
+Multi-modal architecture less common in tabular BC data
+True cross-cohort external validation
+High
+METABRIC → TCGA is gold-standard; most papers skip this
+SHAP explainability with clinical cases
+High
+Clinically actionable explanations rarely done rigorously
+IHC subtype from gene expression
+Medium
+More clinically interesting than predicting PAM50 from PAM50
+Uncertainty quantification (MC Dropout)
+Medium-High
+Confidence intervals for each prediction — rare in this domain
+Fairness analysis across ethnicity
+Medium
+Increasingly required by journals; not commonly done
+
+Overall novelty is Medium-High — a solid, rigorous incremental contribution appropriate for Scientific Reports or npj Breast Cancer.
+
+4. MODEL ARCHITECTURE (REVISED)
+4.1 Input Features (Revised)
+FIX APPLIED: PAM50 removed from inputs
+PAM50 subtype was both an input feature AND the output of Task 3 — this created data leakage where the model was essentially predicting PAM50 from PAM50. It has been removed from the input feature set. Task 3 now predicts IHC-based subtype (ER/PR/HER2-derived clinical classification), which is a genuinely different and harder prediction target from gene expression alone.
+
+Feature Group
+Features (Count)
+Notes
+Clinical features
+10 features
+Age, tumor size, lymph nodes, grade, ER, PR, HER2, chemo, hormone, radiotherapy (PAM50 removed)
+Genomic features
+20 genes
+MKI67, ESR1, ERBB2, TP53, PIK3CA, PTEN, BRCA1, BRCA2, CDH1, VIM, EGFR, FGFR1, PGR, GATA3, ERBB3, MDM2, ATM, AKT1, RB1, E2F1
+Total
+30 features
+Down from 31; PAM50 removed to eliminate leakage
+
+4.2 Network Architecture (Revised — Dual Encoder)
+NEW ADDITION: Separate encoding branches
+Instead of concatenating all 30 features into one embedding layer, clinical and genomic features are processed through separate dense encoders before merging. This captures the fundamentally different statistical properties of clinical measurements vs. gene expression values, and is a genuine architectural novelty for tabular breast cancer data.
+
+INPUT LAYER
+┌─────────────────────────┐   ┌─────────────────────────┐
+│  Clinical Features (10) │   │  Genomic Features (20)  │
+│  Age, Size, Grade, ...  │   │  MKI67, ESR1, ERBB2 ... │
+└───────────┬─────────────┘   └─────────────┬───────────┘
+            │                               │
+            ▼                               ▼
+┌─────────────────────┐     ┌─────────────────────────┐
+│  Clinical Encoder   │     │   Genomic Encoder       │
+│  Dense: 64 units    │     │   Dense: 64 units       │
+│  ReLU + BatchNorm   │     │   ReLU + BatchNorm      │
+└─────────────────────┘     └─────────────────────────┘
+            │                               │
+            └──────────── Concat ───────────┘
+                            │
+            SHARED REPRESENTATION LAYERS
+┌───────────────────────────────────────────────────┐
+│         Shared Dense: 256 units                   │
+│         Activation: ReLU | BatchNorm | Dropout 0.3│
+└───────────────────────┬───────────────────────────┘
+                        │
+┌───────────────────────────────────────────────────┐
+│         Shared Dense: 128 units                   │
+│         Activation: ReLU | Dropout 0.3            │
+└────────────┬──────────────┬──────────────┬────────┘
+             │              │              │
+         TASK 1         TASK 2          TASK 3
+       (Recurrence)   (Survival)    (IHC Subtype)
+       Dense 64-32   Dense 64-32    Dense 64-32
+       Dropout 0.3   Dropout 0.3    Dropout 0.3
+           │              │              │
+        Sigmoid      Cox hazard      Softmax (5)
+        (0-1 prob)   (risk scalar)   (class probs)
+
+  MC Dropout at inference → uncertainty intervals
+
+4.3 Survival Head — Corrected
+FIX APPLIED: Survival head redesigned using Cox Proportional Hazards
+The original design output a single 'Survival Prob' value with Exponential activation and called it a 'survival curve' — this is architecturally impossible. A survival curve is S(t), a function over time, not a scalar. The head has been redesigned as a DeepSurv-style Cox PH head: a single linear output neuron (no activation) produces a log-risk score h(x). The actual survival probability at any time t is then computed from the Breslow baseline hazard. The loss function is the Cox partial likelihood — mathematically well-defined and widely validated in survival ML literature (Katzman et al., 2018).
+
+Task 2 Survival Head (DeepSurv-style Cox PH):
+
+  Input: shared representation (128-dim)
+  Dense: 64 units, ReLU
+  Dense: 32 units, ReLU
+  Output: Dense: 1 unit, NO activation → log-risk score h(x)
+
+  Loss: Cox Partial Likelihood
+  L_cox = -sum_i [ h(x_i) - log( sum_{j: t_j >= t_i} exp(h(x_j)) ) ]
+  (only computed over uncensored events)
+
+  Survival probability at time t:
+  S(t|x) = S0(t)^exp(h(x))
+  where S0(t) = Breslow baseline survival (estimated from training data)
+
+  Metrics: C-index (concordance), time-dependent AUC at t=5yr, t=10yr
+  Library: lifelines, pycox, or scikit-survival for Cox PH utilities
+
+4.4 Loss Function (Revised with Ablation)
+FIX APPLIED: Loss weights now subject to ablation study
+Original weights (0.4, 0.4, 0.2) were presented without justification. These are now the default starting configuration, but an ablation study across 5 weight combinations is mandatory before reporting final results.
+
+Combined loss function:
+L_total = w1 * L_recurrence + w2 * L_survival + w3 * L_subtype
+
+Default config: w1=0.4, w2=0.4, w3=0.2
+
+Ablation study (required — test all 5 configurations):
+Config A: w1=0.4, w2=0.4, w3=0.2  [default — clinical priority]
+Config B: w1=0.33, w2=0.33, w3=0.33  [equal weights]
+Config C: w1=0.5, w2=0.3, w3=0.2  [recurrence-first]
+Config D: w1=0.3, w2=0.5, w3=0.2  [survival-first]
+Config E: w1=0.45, w2=0.45, w3=0.1  [subtype as auxiliary]
+
+Report: Performance table for all 5 configs. Use Config A if differences < 2% AUC.
+Learned weights (optional): Use gradient-based loss balancing (GradNorm algorithm)
+
+5. DATA PREPROCESSING (REVISED)
+5.1 Normalization — Fixed for External Validation
+FIX APPLIED: Normalization now fitted only on METABRIC training data
+The original plan included 'quantile normalization across datasets' — this would use TCGA data to define the normalization, which is data leakage into external validation. The corrected protocol: fit all scalers exclusively on METABRIC training split, then apply those same fitted parameters (do not refit) to METABRIC validation/test sets and to TCGA-BRCA.
+
+CORRECT normalization protocol:
+
+# Step 1: Fit on METABRIC training data ONLY
+scaler_clinical = StandardScaler().fit(X_metabric_train[clinical_cols])
+scaler_genomic = StandardScaler().fit(X_metabric_train[genomic_cols])
+
+# Step 2: Apply to all METABRIC splits (no refitting)
+X_metabric_val  = scaler.transform(X_metabric_val)
+X_metabric_test = scaler.transform(X_metabric_test)
+
+# Step 3: Apply SAME scaler to TCGA (no refitting at all)
+X_tcga = scaler.transform(X_tcga)
+
+# Gene expression: log2(x+1) transform BEFORE StandardScaler
+# Apply log2 to both datasets before any scaling
+
+5.2 Class Imbalance — All Tasks
+FIX APPLIED: Subtype class imbalance now addressed
+The original plan only addressed recurrence imbalance (57.6%/42.4%). Task 3 (molecular subtype) has severe imbalance: LumA ~45%, LumB ~30%, HER2-enriched ~12%, Basal-like ~12%, Normal-like ~5%. Without correction, the model under-predicts Normal-like and may under-perform on HER2/Basal subtypes.
+
+Task
+Class Distribution
+Strategy
+Rationale
+Task 1: Recurrence
+57.6% / 42.4%
+Weighted loss (ratio 1.22)
+Mild imbalance, weighting sufficient
+Task 3: IHC Subtype
+LumA 45%, LumB 30%, HER2 12%, Basal 12%, Normal 5%
+Class weights + macro-F1 monitoring
+5% Normal-like needs upweighting
+
+# Class weights for Task 3 (IHC subtype):
+from sklearn.utils.class_weight import compute_class_weight
+class_weights = compute_class_weight('balanced', classes=[0,1,2,3,4], y=y_train_subtype)
+# Expected: LumA ~0.55, LumB ~0.83, HER2 ~2.1, Basal ~2.1, Normal ~5.0
+
+# Monitor macro-F1 per class during training — not just overall accuracy
+# Early stop on macro-F1 for Task 3, not just total validation loss
+
+6. VALIDATION & CLINICAL BASELINES (NEW)
+6.1 Clinical Benchmark Comparison
+NEW ADDITION: Comparison against established clinical tools added
+Scientific Reports reviewers will ask: does this beat OncotypeDx or Mammaprint? Without this comparison, the clinical impact claims are unsubstantiated. Published AUC ranges from literature are used for fair comparison (direct implementation not required for a computational paper).
+
+Tool
+Recurrence AUC (published)
+Survival C-index
+Subtype
+Explainability
+OncotypeDx
+0.66-0.72 (ER+ only)
+0.63-0.70
+No
+Single score
+Mammaprint
+0.64-0.69
+0.62-0.68
+No
+70-gene list
+NPI (Nottingham)
+0.62-0.67
+0.61-0.66
+No
+Formula-based
+Single-task DL baseline
+0.80-0.84
+0.74-0.79
+N/A
+None
+This framework (target)
+0.85-0.90
+0.78-0.85
+Yes (F1>0.80)
+SHAP + MC CI
+
+Note: OncotypeDx/Mammaprint AUC values sourced from Sparano et al. (2018, NEJM) and Cardoso et al. (2016, NEJM). Direct implementation not required — literature comparison is standard and sufficient for a Methods paper.
+
+6.2 Internal Validation (METABRIC, n=2,509)
+Split
+N
+Purpose
+Training set (70%)
+n=1,757
+Model training only — scalers fitted here
+Validation set (15%)
+n=376
+Hyperparameter tuning, early stopping, loss weight ablation
+Test set (15%)
+n=376
+Held-out, final metric reporting ONLY (touched once)
+
+6.3 External Validation (TCGA-BRCA, n=1,097)
+Train final model on full METABRIC training set (n=1,757). Apply to TCGA-BRCA — never seen during training, different institution, different patient population. This is the primary generalization test.
+
+Metric
+Internal target
+External target
+Acceptable drop
+Recurrence AUC
+0.85-0.90
+0.82-0.88
+< 5%
+Survival C-index
+0.78-0.85
+0.75-0.82
+< 5%
+Subtype macro-F1
+0.82-0.88
+0.80-0.86
+< 5%
+Brier Score
+< 0.15
+< 0.18
+< 0.03
+
+6.4 Fairness Analysis (New)
+NEW ADDITION: Bias/fairness analysis across demographics added
+METABRIC is predominantly European-ancestry. TCGA-BRCA has better racial diversity. Journals increasingly require fairness checks. One subgroup performance table comparing AUC/F1 across self-reported ethnicity in TCGA is sufficient.
+
+Planned subgroup comparisons: by age group (<50, 50-70, >70), by hormone receptor status (ER+/ER-), by molecular subtype, and by self-reported ethnicity (TCGA only: White, Black/African-American, Asian, other). Flag any subgroup with AUC drop >5% versus overall — this indicates potential bias requiring model adjustment.
+
+7. EXPLAINABILITY (REVISED)
+7.1 SHAP — Explainer Specified
+FIX APPLIED: SHAP explainer now specified as GradientSHAP
+The original plan did not specify which SHAP explainer to use. For a multi-task neural network with 30 features and 3,606 patients: KernelSHAP is too slow (hours), DeepSHAP has approximation errors with multi-task outputs, GradientSHAP (gradient*input approach) is the best choice — fast, accurate for differentiable models, and compatible with multi-output networks in both PyTorch and TensorFlow.
+
+# GradientSHAP for multi-task neural network
+import shap
+
+# Use GradientExplainer (GradientSHAP) — fastest & most accurate for NNs
+explainer = shap.GradientExplainer(model, background_data=X_train[:200])
+
+# Compute SHAP for all 3 tasks
+shap_values = explainer.shap_values(X_test)  # returns list of 3 arrays
+shap_task1, shap_task2, shap_task3 = shap_values
+
+# Global importance: mean absolute SHAP per feature
+shap.summary_plot(shap_task1, X_test, feature_names=feature_names)
+
+# Local explanation: individual patient waterfall
+shap.waterfall_plot(shap.Explanation(values=shap_task1[i], ...))
+
+# Estimated runtime: ~5-15 min for full test set on M1/Kaggle GPU
+
+7.2 Uncertainty Quantification (New — MC Dropout)
+NEW ADDITION: Monte Carlo Dropout added for prediction confidence intervals
+A prediction of '72% recurrence risk' without confidence bounds is less clinically actionable than '72% (95% CI: 65-79%)'. MC Dropout is trivial to add — keep dropout layers active at inference and run 100 forward passes. This is a genuine, clinically meaningful addition with almost zero implementation cost.
+
+# MC Dropout — uncertainty quantification at inference
+
+def mc_predict(model, x, n_samples=100):
+    model.train()  # keep dropout active
+    predictions = [model(x) for _ in range(n_samples)]
+    pred_array = np.stack(predictions, axis=0)
+    mean_pred = pred_array.mean(axis=0)
+    std_pred  = pred_array.std(axis=0)
+    ci_lower  = np.percentile(pred_array, 2.5, axis=0)
+    ci_upper  = np.percentile(pred_array, 97.5, axis=0)
+    return mean_pred, std_pred, ci_lower, ci_upper
+
+# Output example:
+# Recurrence risk: 0.72 (95% CI: 0.65 - 0.79)
+# Survival C-index: 0.81 (95% CI: 0.77 - 0.84)
+
+# Note: requires dropout to remain at same rate as training (not set to 0)
+
+8. COMPUTE TIME ESTIMATES
+8.1 Dataset & Model Scale
+Before estimating times, it is important to understand the actual scale of this project. The dataset (3,606 patients x 30 features) is extremely small by deep learning standards — it is fully loaded into RAM in milliseconds. The neural network has approximately 80,000-120,000 total parameters, which is tiny. This means compute time is not a bottleneck — the main time costs are SHAP computation and hyperparameter search.
+
+8.2 Mac M1 (Local) — Time Estimates
+NEW ADDITION: Mac M1 is fully capable for this project
+The M1 chip supports Apple Metal Performance Shaders (MPS) backend for both TensorFlow (via tensorflow-metal) and PyTorch. However, for a model this small, MPS may provide minimal speedup over CPU due to data transfer overhead. Both CPU and MPS will complete training quickly.
+
+Task
+M1 CPU
+M1 MPS (GPU)
+Notes
+Data loading & EDA
+2-5 min
+2-5 min
+CPU-bound; no GPU benefit
+Preprocessing pipeline
+1-3 min
+1-3 min
+sklearn CPU-only
+Single model training (200 epochs, batch 32)
+3-8 min
+2-5 min
+55 batches/epoch; tiny model
+5-fold cross-validation (5x training)
+15-40 min
+10-25 min
+Most time in this project phase
+Hyperparameter search (20 configs)
+60-160 min
+40-100 min
+Bayesian search via Optuna
+GradientSHAP (test set, 376 samples)
+10-25 min
+5-15 min
+100 background samples
+MC Dropout (100 passes x test set)
+3-8 min
+2-5 min
+Parallelizable
+External validation (TCGA)
+1-3 min
+1-2 min
+Just inference
+Total project compute
+~3-6 hours
+~2-4 hours
+Spread across weeks 9-26
+
+Setup required for M1:
+	•	TensorFlow: pip install tensorflow-macos tensorflow-metal
+	•	PyTorch: pip install torch torchvision (MPS supported natively since PyTorch 1.12)
+	•	Enable MPS: device = torch.device('mps') if torch.backends.mps.is_available() else 'cpu'
+	•	SHAP: pip install shap (works on M1 with standard install)
+	•	Survival: pip install pycox lifelines scikit-survival
+
+Bottom line for M1: this project runs comfortably in 2-6 hours of total computation spread across the implementation phases. M1 is more than sufficient.
+
+8.3 Kaggle Free Tier — Time Estimates
+Kaggle free tier provides: P100 GPU (16GB VRAM) or T4 GPU, 30 GPU hours/week, 12-hour session cap, 20GB disk, internet access enabled. Datasets METABRIC and TCGA-BRCA are publicly available on cBioPortal and can be downloaded directly inside a Kaggle notebook.
+
+Task
+Kaggle CPU
+Kaggle GPU (P100/T4)
+Notes
+Data download from cBioPortal
+2-5 min
+2-5 min
+Internet enabled on Kaggle
+Preprocessing pipeline
+1-3 min
+1-3 min
+CPU-bound regardless
+Single model training (200 epochs)
+2-6 min
+1-3 min
+GPU overhead offsets gains for tiny model
+5-fold cross-validation
+10-30 min
+5-15 min
+Main compute phase
+Hyperparameter search (20 configs)
+40-120 min
+20-60 min
+GPU helps more here
+GradientSHAP (test set)
+8-20 min
+3-10 min
+GPU accelerates gradient computation
+MC Dropout (100 passes)
+2-6 min
+1-3 min
+GPU batch inference
+External validation (TCGA)
+1-2 min
+<1 min
+Just inference
+Total per session
+~1.5-3 hours
+~0.8-2 hours
+Fits in one Kaggle session
+
+Kaggle Practical Advantages
+	•	Download METABRIC and TCGA directly from cBioPortal API inside the notebook — no local download needed
+	•	Save trained model weights to Kaggle Datasets — persist between sessions
+	•	30 GPU hours/week is more than enough for this entire project (estimate: 5-10 GPU hours total)
+	•	Notebooks are reproducible and shareable — good for supplementary material in the paper
+	•	Can run multiple experiments in parallel across multiple accounts if needed
+
+8.4 Recommended Workflow: Antigravity + Kaggle
+The most efficient setup for this project is to use an AI coding assistant (Claude / Cursor / Copilot) for code generation locally, then paste/push the generated code to Kaggle notebooks for training and SHAP computation. This separates the two tasks cleanly.
+
+Phase
+Where to do it
+Why
+Code generation (architecture, training loop, SHAP)
+AI assistant (locally)
+Faster iteration, can discuss design choices
+Data exploration & EDA
+Kaggle notebook (CPU)
+Free compute, data downloadable directly
+Model training & CV
+Kaggle notebook (GPU)
+Free GPU; 5-fold CV completes in 5-15 min
+Hyperparameter search
+Kaggle notebook (GPU)
+Parallelizable; 20 configs in <1 hour
+SHAP computation
+Kaggle notebook (GPU)
+GradientSHAP benefits from GPU
+Figure generation
+Local or Kaggle
+Matplotlib/seaborn — either works fine
+Manuscript writing
+Local (Overleaf/Word)
+No compute needed
+
+If you want to do preprocessing locally on M1 first (as a sanity check), that is also fine — the dataset is so small it runs in minutes. You can export cleaned numpy arrays as .npy files and upload them to Kaggle for the training phase.
+
+9. UPDATED TIMELINE
+Phase
+Weeks
+Key change from v1.0
+Foundation: EDA + preprocessing
+1-8
+Add normalization protocol fix (fit on train only)
+Baseline models + clinical tool comparison
+5-8
+NEW: Add OncotypeDx/Mammaprint AUC literature comparison
+Architecture implementation
+9-10
+Dual encoder branches; Cox survival head
+Training + loss weight ablation
+11-14
+NEW: Run all 5 weight configurations; select best
+Internal validation + subgroup
+15-18
+Add fairness subgroup by ethnicity
+External validation (TCGA)
+19-22
+Same as v1.0
+GradientSHAP + MC Dropout
+23-26
+Specify GradientSHAP; add uncertainty CIs
+Manuscript
+27-32
+Same as v1.0
+
+10. UPDATED RISK REGISTER
+Risk
+Prob
+Impact
+Mitigation
+Cox PH assumption violated (non-proportional hazards)
+Medium
+High
+Test Schoenfeld residuals; use time-varying Cox or discrete-time model if violated
+External AUC drops >7%
+Medium
+High
+Domain adaptation; train on combined dataset with METABRIC indicator variable
+Subtype class imbalance tanks macro-F1
+Medium
+Medium
+Class weighting + focal loss for Task 3; monitor per-class F1 separately
+GradientSHAP values unstable
+Low
+Medium
+Use multiple background sets (n=100, 200, 500); report variance
+Reviewer: 'just another classification paper'
+Medium
+Medium
+Emphasize: cross-cohort validation + dual encoder + uncertainty + fairness — these together are novel
+Manuscript rejected from Scientific Reports
+Low
+Low
+Backup: npj Breast Cancer, BMC Cancer, JAMA Oncology
+
+11. CONCLUSION
+Version 2.0 resolves all critical and significant flaws identified in the architecture review. The project remains fully feasible within the original 5-8 month timeline with no additional hardware requirements. The compute burden is light — approximately 5-10 GPU hours on Kaggle, or 2-6 hours on a local M1 Mac.
+
+The three most important changes are: (1) removing PAM50 from inputs to eliminate the data leakage in Task 3, (2) replacing the incorrect survival head with a properly implemented Cox PH risk model, and (3) fitting normalization only on METABRIC training data. These are non-negotiable fixes. The remaining additions — dual encoders, MC Dropout, fairness analysis, clinical tool comparison — strengthen the paper and reduce reviewer pushback without adding significant time or compute.
+
+Recommendation: proceed with Version 2.0 architecture. All objective barriers are cleared.
+
+APPENDIX: QUICK-START CODE CHECKLIST
+Environment Setup
+# Create conda environment
+conda create -n bc_prognosis python=3.10
+conda activate bc_prognosis
+
+# Core ML libraries
+pip install tensorflow tensorflow-metal  # M1 Mac
+# OR: pip install torch  # for PyTorch (MPS auto-detected)
+
+# Survival analysis
+pip install pycox lifelines scikit-survival
+
+# Explainability
+pip install shap
+
+# Standard data science
+pip install pandas numpy scikit-learn matplotlib seaborn optuna
+
+# For Kaggle: all above pre-installed except pycox and tensorflow-metal
+# Just run: !pip install pycox in the first cell
+
+Key Imports for Cox Survival Head
+# DeepSurv-style Cox PH loss (PyTorch)
+from pycox.models.loss import CoxPHLoss
+
+# OR implement manually:
+def cox_partial_likelihood(log_hazard, durations, events):
+    # log_hazard: model output (unnormalized log risk scores)
+    # durations: time to event or censoring
+    # events: 1=event occurred, 0=censored
+    risk_set = (durations.unsqueeze(0) >= durations.unsqueeze(1)).float()
+    log_sum_exp = torch.log((risk_set * torch.exp(log_hazard)).sum(dim=1))
+    loss = -(log_hazard - log_sum_exp)
+    return (loss * events).sum() / events.sum()
+
+Document Version: 2.0  |  Date: June 2026  |  Status: APPROVED FOR IMPLEMENTATION

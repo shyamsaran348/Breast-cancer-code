@@ -1,0 +1,15 @@
+{
+    "AGE_AT_DIAGNOSIS": "AGE",
+    "TUMOR_SIZE": null,
+    "LYMPH_NODES_EXAMINED_POSITIVE": null,
+    "NEOPLASM_HISTOLOGIC_GRADE": null,
+    "ER_STATUS": null,
+    "PR_STATUS": null,
+    "HER2_STATUS": null,
+    "CHEMOTHERAPY": null,
+    "HORMONE_THERAPY": null,
+    "RADIO_THERAPY": "RADIATION_THERAPY",
+    "OS_MONTHS": "OS_MONTHS",
+    "OS_STATUS": "OS_STATUS",
+    "RFS_STATUS": "DFS_STATUS"
+}

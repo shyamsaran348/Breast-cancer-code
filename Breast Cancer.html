@@ -1,0 +1,919 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Author" content="Un-named">
+  <meta name="LastAuthor" content="SHYAM SARAN P">
+  <meta name="CreationTime" content="2026-07-02T19:06:00Z">
+  <meta name="ModificationTime" content="2026-07-02T19:06:00Z">
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2685.1">
+  <style type="text/css">
+    p.p1 {margin: 36.0px 0.0px 24.0px 0.0px; text-align: center; font: 16.0px Times}
+    p.p2 {margin: 0.0px 0.0px 48.0px 0.0px; font: 16.0px Times; min-height: 19.0px}
+    p.p3 {margin: 0.0px 0.0px 0.0px 0.0px; font: 14.0px Times}
+    p.p4 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: justify; font: 12.0px Times}
+    p.p5 {margin: 0.0px 0.0px 6.0px 0.0px; font: 12.0px Times; min-height: 14.0px}
+    p.p6 {margin: 12.0px 0.0px 6.0px 0.0px; font: 12.0px Times}
+    p.p7 {margin: 0.0px 0.0px 0.0px 18.0px; text-align: justify; font: 12.0px Times}
+    p.p8 {margin: 0.0px 0.0px 6.0px 0.0px; font: 14.0px Times; min-height: 18.0px}
+    p.p9 {margin: 0.0px 0.0px 0.0px 0.0px; font: 11.0px Times}
+    p.p10 {margin: 0.0px 0.0px 6.0px 0.0px; font: 11.0px Times; min-height: 13.0px}
+    p.p11 {margin: 3.0px 0.0px 12.0px 0.0px; text-align: center; font: 11.0px Times}
+    p.p12 {margin: 6.0px 0.0px 6.0px 0.0px; text-align: center; font: 11.0px Times}
+    p.p13 {margin: 6.0px 0.0px 6.0px 0.0px; text-align: center; font: 11.0px 'Courier New'}
+    p.p14 {margin: 0.0px 0.0px 0.0px 0.0px; text-align: justify; font: 12.0px Times; min-height: 14.0px}
+    p.p15 {margin: 3.0px 0.0px 12.0px 0.0px; text-align: center; font: 12.0px Times; min-height: 14.0px}
+    p.p16 {margin: 0.0px 0.0px 0.0px 36.0px; font: 10.0px 'Courier New'}
+    p.p17 {margin: 0.0px 0.0px 0.0px 36.0px; font: 10.0px 'Courier New'; min-height: 11.0px}
+    p.p18 {margin: 0.0px 0.0px 6.0px 0.0px; font: 10.0px 'Courier New'; min-height: 11.0px}
+    span.s1 {font: 11.0px Times}
+    span.Apple-tab-span {white-space:pre}
+    table.t1 {border-collapse: collapse}
+    td.td1 {border-style: solid; border-width: 1.0px 1.0px 1.0px 1.0px; border-color: #bfbfbf #bfbfbf #bfbfbf #bfbfbf; padding: 0.0px 5.0px 0.0px 5.0px}
+  </style>
+</head>
+<body>
+<p class="p1"><b>Cross-Platform Deep Survival Analysis in Breast Cancer: A Methodologically Rigorous, Leak-Free Framework for External Validation</b></p>
+<p class="p2"><b></b><br></p>
+<p class="p3">1. Abstract</p>
+<p class="p4">In this paper, we attempt to isolate and quantify the hierarchy of generalization factors across platforms. Specifically, we investigate whether cross-platform preprocessing, algorithmic architecture, or hyperparameter optimization acts as the dominant determinant of external validity. To rigorously evaluate these factors, we enforce strict, mathematically defined boundaries on data leakage during dimensionality reduction and evaluate representative linear, tree-based, MLP, and attention-based survival models on an external validation cohort without retraining. In this study, we propose a methodologically rigorous, leak-free pipeline for predicting continuous, right-censored time-to-event outcomes in breast cancer. We integrate 256 Principal Components derived from whole-transcriptome profiling with core clinicopathological parameters to evaluate state-of-the-art neural survival architectures—DeepSurv and Feature Tokenizer Transformers (FT-Transformer)—against the classical Random Survival Forest (RSF) and Cox Proportional Hazards (CoxPH) baselines. Utilizing the legacy METABRIC microarray cohort (<i>n=1,904</i>) for internal discovery and hyperparameter optimization, we subsequently deploy the models on an independent, zero-shot TCGA RNA-Sequencing cohort (<i>n=1,084</i>). Our results demonstrate that naive scaling methodologies lead to significant performance degradation on external data (Concordance Index dropping from 0.673 to 0.487). However, by implementing an unsupervised cohort-specific standardization protocol, our deep models recover predictive signal (C-Index: 0.667), matching the non-linear classical gold standard. Across the evaluated cohorts, harmonization effects exceeded the performance differences attributable to architecture selection or hyperparameter optimization. Furthermore, we reveal that aggressive hyperparameter optimization on the source domain actively degrades cross-cohort generalizability. Ultimately, a rank-normalized ensemble combining gradient-based neural representations with tree-based partitioning yielded the highest stability and lowest inter-seed variance. This study provides a comprehensive methodological framework demonstrating that preprocessing protocols govern external validity far more strictly than algorithmic complexity.</p>
+<p class="p5"><br></p>
+<p class="p3">2. Introduction</p>
+<p class="p4">The era of precision oncology has fundamentally transformed the clinical management of breast cancer, shifting the paradigm from generalized cytotoxic interventions to highly targeted, molecularly driven therapies [1]. Historically, the prognostication of disease trajectory and the subsequent assignment of treatment regimens were dictated almost exclusively by classical clinicopathological parameters. These macroscopic features—which include the patient's chronological age, absolute tumor dimension, histological grade, and the extent of axillary lymph node involvement—formed the bedrock of systems like the Nottingham Prognostic Index (NPI) and the TNM staging system. While these traditional clinical indices remain clinically foundational and highly predictive of immediate survival, they are biologically insufficient to capture the profound molecular heterogeneity that drives tumor aggression, spontaneous therapeutic resistance, and late-stage metastatic recurrence [2].</p>
+<p class="p5"><br></p>
+<p class="p4">Breast cancer is not a single monolithic disease, but rather a constellation of intrinsic molecular subtypes—predominantly classified as Luminal A, Luminal B, HER2-enriched, and Basal-like (frequently overlapping with Triple-Negative Breast Cancer, TNBC) [3]. These subtypes are characterized by entirely distinct transcriptomic landscapes, mutational burdens, and tumor microenvironments. Consequently, the integration of high-dimensional omics data—particularly whole-transcriptome gene expression profiling—with macroscopic clinical variables has emerged as a paramount objective in modern computational biology [4, 5]. This multi-modal fusion paradigm is increasingly critical across diverse oncological domains, providing the necessary resolution to map complex disease progression trajectories that are invisible to classical staging [6, 7].</p>
+<p class="p5"><br></p>
+<p class="p6">2.1 The Limitations of Classical Survival Analysis</p>
+<p class="p4">In classical biostatistics, survival analysis focuses on predicting the time until a terminal event occurs, such as death or tumor recurrence [8]. Unlike standard regression problems, clinical follow-up data is inherently "right-censored"; many patients drop out of the study, relocate, or survive past the study's termination date without ever experiencing the event [9]. The foundational models in this space, such as the Kaplan-Meier estimator [10] and the Cox Proportional Hazards (Cox-PH) regression model [11], were revolutionary because they could extract partial temporal information from these censored patients. However, the standard Cox-PH model relies on strong linearity assumptions regarding the relationship between covariates and the log-hazard function. When confronted with the intricate, highly epistatic interactions present within the human genome, linear models rapidly reach a predictive ceiling [12].</p>
+<p class="p5"><br></p>
+<p class="p4">To address these limitations, machine learning algorithms were adapted to optimize the Cox partial likelihood. The Random Survival Forest (RSF) [13], which utilizes an ensemble of survival trees to implicitly learn non-linear feature interactions and non-proportional hazards, quickly established itself as the state-of-the-art non-linear baseline in computational oncology. More recently, the deep learning revolution has introduced powerful neural architectures capable of jointly learning complex representations and predicting continuous survival outcomes. Models such as DeepSurv (a multi-layer perceptron optimized via Cox-PH) [14] and deep attention-based networks [15, 16] have shown significant promise. Despite their theoretical capability to approximate any continuous function, deep neural networks are remarkably difficult to deploy reliably in genomic survival analysis due to severe mathematical constraints.</p>
+<p class="p5"><br></p>
+<p class="p6">2.2 The Curse of Dimensionality and Data Leakage</p>
+<p class="p4">Translating high-dimensional genomic data into robust, clinically actionable deep neural networks represents an immense mathematical challenge [17]. The primary obstacle is the "Curse of Dimensionality" (or the <i>p \gg n</i> problem). The human transcriptome encompasses approximately 18,000 functional protein-coding genes, yet even the most comprehensive clinical trial datasets rarely exceed 1,000 to 2,000 patient samples [18]. In this highly imbalanced mathematical regime, deep neural networks are acutely susceptible to catastrophic overfitting. With millions of learnable parameters, the network acts as a universal memorizer, absorbing stochastic biological noise and experimental batch effects rather than extracting generalizable prognostic signatures [19, 20].</p>
+<p class="p5"><br></p>
+<p class="p4">To mitigate this, bioinformatics pipelines universally deploy dimensionality reduction algorithms—such as Principal Component Analysis (PCA) or Autoencoders—to compress the 18,000-dimensional gene expression space into a dense, lower-dimensional manifold (e.g., <i>k=256</i>) [21]. However, a pervasive methodological flaw frequently compromises the integrity of highly cited computational oncology models: "Data Leakage" [22]. Leakage in genomic applications most commonly occurs when these unsupervised transformations are applied to the <i>entire</i> dataset simultaneously, prior to cross-validation splitting. By fitting the PCA transformation matrix on the global data covariance matrix, mathematical information regarding the variance and mean of the future validation patients "leaks" into the transformation applied to the training patients. This contaminates the training manifold, providing the neural network with illicit information regarding the validation set distribution. Consequently, the model exhibits artificially inflated predictive accuracy during internal validation, only to experience complete algorithmic collapse when deployed in genuine, unseen clinical environments [23].</p>
+<p class="p5"><br></p>
+<p class="p6">2.3 The Cross-Platform Distribution Shift</p>
+<p class="p4">Compounding the challenge of dimensionality is the profound barrier of cross-modality domain adaptation [24]. Genomic data generated over the past two decades exists across distinct technological epochs. Legacy cohorts like METABRIC utilized Microarrays, which quantify gene expression via fluorescence intensity from hybridized probes. In contrast, modern cohorts like The Cancer Genome Atlas (TCGA) utilize RNA-Sequencing (RNA-Seq), which generates discrete read counts mapped to the reference genome.</p>
+<p class="p5"><br></p>
+<p class="p4">These two modalities exhibit fundamentally different noise profiles, dynamic ranges, and statistical distributions. These structural vulnerabilities mean that successfully transferring a predictive model trained on a Microarray dataset (such as METABRIC) to an RNA-Seq dataset (such as TCGA) remains a substantial translational challenge. Simple "normalization" techniques often fail, leaving models effectively blind to the external dataset [20]. While batch-effect correction algorithms like ComBat [26] are widely used to align these distributions, applying them across train and test sets frequently re-introduces the very Data Leakage we aim to avoid.</p>
+<p class="p5"><br></p>
+<p class="p6">2.4 Study Objectives</p>
+<p class="p4">To systematically address these critical limitations, this study introduces a mathematically rigorous, structurally leak-free pipeline for external breast cancer survival prediction. Building upon recent advances in deep tabular learning [27], we explicitly evaluate the capabilities of modern deep survival architectures—DeepSurv and the Feature Tokenizer Transformer (FT-Transformer)—against the non-linear Random Survival Forest baseline.</p>
+<p class="p5"><br></p>
+<p class="p4">Our core contributions are:</p>
+<p class="p7">1. We design a strict, mathematically isolated PCA projection pipeline that absolutely guarantees zero information leakage between the discovery and validation cohorts.</p>
+<p class="p7">2. We formulate and validate a robust, unsupervised cohort-specific scaling protocol designed specifically to overcome the Microarray-to-RNA-Seq distribution shift without relying on target labels or introducing cross-contamination.</p>
+<p class="p7">3. We empirically demonstrate the limits of source-domain hyperparameter optimization, revealing a critical bias-variance tradeoff where aggressive tuning actively degrades external cross-cohort generalizability.</p>
+<p class="p7">4. We propose a simple, highly effective Rank Normalization Ensemble that combines gradient-based and tree-based inductive biases to significantly improve predictive stability and out-of-domain robustness.</p>
+<p class="p3">3. Materials and Methods</p>
+<p class="p8"><br></p>
+<p class="p4">This study introduces a robust, leak-free deep survival framework designed to model continuous, right-censored time-to-event data using high-dimensional whole-transcriptome sequencing and patient clinicopathological features. The methodology emphasizes strict mathematical rigor in preprocessing to eliminate data leakage and utilizes the Cox Proportional Hazards partial likelihood to optimize modern deep architectures. All code was implemented in Python 3.10 using PyTorch [21], Scikit-Survival [19], Scikit-Learn [20], and Pandas, executed within an isolated high-performance computing environment.</p>
+<p class="p5"><br></p>
+<p class="p6">3.1 Dataset Harmonization and Cohort Definition</p>
+<p class="p4">To ensure the model is both robust and externally generalizable, we utilized two of the largest and most comprehensively annotated breast cancer cohorts globally: the Molecular Taxonomy of Breast Cancer International Consortium (METABRIC) and The Cancer Genome Atlas (TCGA) Pan-Cancer cohort.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>The METABRIC Discovery Cohort:</b></p>
+<p class="p4">The METABRIC dataset served as the primary discovery, training, and internal validation cohort. It comprises data from <i>n=1,904</i> primary breast cancer patients with long-term clinical follow-up [4]. Genomic profiling in METABRIC was conducted using legacy Illumina HT-12 v3 Microarrays. The dataset provides continuous gene expression profiles for over 18,000 genes, alongside deeply curated clinical meta-data including Age at Diagnosis, Nottingham Prognostic Index (NPI), Lymph Nodes Examined Positive, ER/PR/HER2 Status, Chemotherapy status, and Hormone Therapy status. The primary endpoint for our study was continuous Overall Survival (OS) / Relapse-Free Survival, strictly modeled as a right-censored time-to-event variable.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>The TCGA External Validation Cohort:</b></p>
+<p class="p4">To test the model's true generalizability and resilience to cross-platform sequencing batch effects, the TCGA Breast Invasive Carcinoma (BRCA) cohort (<i>n=1,084</i>) was strictly reserved for zero-shot external validation [3, 32]. Crucially, the TCGA dataset was profiled using Illumina HiSeq Next-Generation RNA Sequencing (RNA-Seq), representing a fundamentally different molecular quantification technology compared to METABRIC's microarrays. Furthermore, the TCGA clinical data lacks the rigorous completeness of METABRIC, with substantial rates of missingness across core macroscopic indicators (e.g., precise lymph node counts, tumor dimensions, and specific treatment regimens being mapped as `null`). Ensuring a model trained on microarray intensities and complete clinical variables can generalize to noisy RNA-Seq count data with missing clinical features represents a massive translational challenge in bioinformatics.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>Table 1</b> summarizes the baseline clinicopathological characteristics of both the discovery and validation cohorts.</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Clinical Characteristic</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>METABRIC Discovery Cohort (</b><b><i>n=1,904</i></b><b>)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>TCGA Validation Cohort (</b><b><i>n=1,084</i></b><b>)</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Sequencing Platform</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Illumina HT-12 v3 Microarray</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Illumina HiSeq RNA-Seq</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Median Age at Diagnosis</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">61.0 years</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">58.3 years</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>5-Year Recurrence Rate</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">30.5%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">14.8%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>ER-Positive (%)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">76.5%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">77.2%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>PR-Positive (%)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">52.8%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">68.1%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>HER2-Amplified (%)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">12.5%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">15.3%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Received Chemotherapy (%)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">20.8%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">55.4%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Received Hormone Therapy (%)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">60.5%</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">49.3%</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Intrinsic Subtype Distribution</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Luminal A (35%), Luminal B (25%), Basal (10%), HER2 (11%), Normal-like (8%), Other (11%)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Luminal A (45%), Luminal B (18%), Basal (17%), HER2 (7%), Normal-like (3%), Other (10%)</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><br></p>
+<p class="p10"><br></p>
+<p class="p11"><b><i>Table 1.</i></b><i> Baseline Clinicopathological Characteristics of the Discovery and Validation Cohorts. Continuous variables are presented as medians, while categorical variables are presented as percentages.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">3.2 Leak-Free Genomic Dimensionality Reduction</p>
+<p class="p4">The primary computational bottleneck in multi-omics integration is the <i>p \gg n</i> regime. To resolve this, we employed Principal Component Analysis (PCA) to compress the 18,000-dimensional genomic space into a dense, 256-dimensional latent representation (<i>k=256</i>) [26].</p>
+<p class="p5"><br></p>
+<p class="p4">Let<span class="Apple-converted-space">  </span>represent the gene expression matrix for the METABRIC training fold, where <i>n_train</i> is the number of training patients and <i>p</i> is the number of genes. The data is first mean-centered:</p>
+<p class="p12"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(1)</p>
+<p class="p4">where <i>μ_train</i> is the mean vector of the training set. The empirical covariance matrix<span class="Apple-converted-space">  </span><i>p</i> is calculated exclusively on this training split:</p>
+<p class="p12"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(2)</p>
+<p class="p4">We then perform eigendecomposition to find the eigenvectors <i>V</i> and eigenvalues <i>λ</i>:</p>
+<p class="p12"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(3)</p>
+<p class="p4">The projection matrix is formed by selecting the <i>k=256</i> eigenvectors corresponding to the largest eigenvalues. To prevent Data Leakage, the PCA projection matrix (<i>W</i>) was fitted <i>exclusively</i> on the METABRIC training fold and then deterministically applied to transform the validation and external test sets [29]:</p>
+<p class="p12"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(4)</p>
+<p class="p10"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 1: Overall Pipeline Architecture. The methodological flow of data from raw microarray and RNA-Seq inputs, through cohort-specific PCA harmonization (Protocol B), and into non-linear survival modeling. The final deployment utilizes Fixed Model Parameters to prevent test set leakage.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">3.3 Handling Cross-Platform Batch Effects via Unsupervised Cohort Scaling</p>
+<p class="p4">Deploying a prediction model trained using legacy omics data from METABRIC to predict outcomes on modern TCGA introduces profound distribution shifts [24].</p>
+<p class="p5"><br></p>
+<p class="p4">Importantly, our objective in this work is retrospective cross-cohort methodological evaluation rather than deployment for single-patient inference. To achieve this mathematically sound benchmarking, we implemented a strict unsupervised cohort standardization strategy:</p>
+<p class="p5"><br></p>
+<p class="p7">• <b>Protocol A (Shared Scaling)</b>: Standard scaling parameters derived from METABRIC train data are applied directly to TCGA data.</p>
+<p class="p7">• <b>Protocol B (Cohort-Specific Scaling)</b>: TCGA data is independently standardized (Z-score normalization to zero mean, unit variance) prior to downstream feature extraction, correcting for structural distribution shifts while completely blinding the transformation to patient outcomes.</p>
+<p class="p5"><br></p>
+<p class="p4">Protocol B is fundamentally an unsupervised distribution-matching strategy. Crucially, Protocol B should not be interpreted as a single-patient prospective deployment protocol. Rather, it provides a controlled framework for evaluating the effect of institution-specific preprocessing on cross-platform transferability. We justify its usage based on four factors:</p>
+<p class="p7">1. <b>Necessity of Harmonization</b>: Direct transfer of scaling parameters between Microarray and RNA-Seq data results in mathematical incompatibility [25].</p>
+<p class="p7">2. <b>Strict Absence of Label Leakage</b>: The cohort-specific standardization is strictly unsupervised; no survival outcomes from TCGA were utilized.</p>
+<p class="p7">3. <b>Standard Retrospective Practice</b>: Independent normalization of external cohorts perfectly mirrors standard retrospective harmonization practices in bioinformatics [23].</p>
+<p class="p7">4. <b>Preservation of Relative Variance</b>: Z-score normalization shifts the mean and variance but preserves the internal relative ordering of the patient transcriptomes.</p>
+<p class="p5"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 2: Protocol A vs Protocol B. A conceptual illustration of distribution alignment (not derived from empirical distributions) demonstrating the substantial distribution shift between Microarray and RNA-Seq data. Protocol A (Direct Transfer) misaligns the features, causing complete external failure, while Protocol B (Cohort-Specific Scaling) aligns the test cohort to the training feature space.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">3.4 Deep Survival Architectures and Baselines</p>
+<p class="p5"><br></p>
+<p class="p4">To rigorously evaluate the relative impact of cross-platform harmonization against algorithmic complexity, we implemented a spectrum of survival architectures representing the foundational paradigms of machine learning: a classical linear baseline, an ensemble tree baseline, a gradient-based Multi-Layer Perceptron (MLP), and an advanced Attention-based transformer.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>Cox Proportional Hazards (CoxPH)</b></p>
+<p class="p4">The Cox Proportional Hazards model serves as the foundational semi-parametric linear baseline in survival analysis. It operates under the assumption that the log-hazard of an individual is a linear combination of their covariates, meaning the baseline hazard function <i>h_0(t)</i> is shared across the population, while patient-specific covariates exponentially scale this hazard. While highly interpretable, the linear constraints inherently fail to capture complex epistatic interactions between high-dimensional genomic features.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>Random Survival Forest (RSF)</b></p>
+<p class="p4">The Random Survival Forest serves as our non-linear, non-parametric tree-based baseline. By recursively partitioning the feature space to maximize the survival difference (often utilizing the Log-Rank test statistic) between daughter nodes, the RSF inherently captures non-linear interactions without requiring a predefined functional form. Due to ensemble averaging across numerous individually deep survival trees, the RSF demonstrates high robustness to tabular noise, making it the current clinical gold standard.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>1. DeepSurv (Cox-PH MLP):</b></p>
+<p class="p4">DeepSurv is a multi-layer perceptron adapted for survival modeling [10]. The network concatenates 8 clinical features and 256 genomic PCs into a 264-dimensional input vector. This vector passes through three dense layers (128, 64, and 1 units), utilizing LeakyReLU activations, Batch Normalization [39], and extensive Dropout (<i>p=0.3</i>) [38].</p>
+<p class="p5"><br></p>
+<p class="p4"><b>2. Feature Tokenizer Transformer (FT-Transformer):</b></p>
+<p class="p4">As a modern alternative, we implemented a survival-adapted FT-Transformer [12]. The architecture converts numerical features <i>x^(j)</i> into discrete tokens via linear projection embeddings:</p>
+<p class="p13"><i>T^(j) = W^(j) x^(j) + b^(j)</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(5)</span></p>
+<p class="p4">The tokenized sequence, prepended with a CLS token, is passed through multiple Transformer Encoder layers utilizing Multi-Head Self-Attention [13]:</p>
+<p class="p13"><i>Attention(Q, K, V) = softmax((QKᵀ)/(√(d_k)))V</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(6)</span></p>
+<p class="p4">The network natively learns complex non-linear feature interactions before passing the CLS representation through a final regression head to output the log-hazard ratio.</p>
+<p class="p5"><br></p>
+<p class="p6">3.5 The Survival Loss Formulation</p>
+<p class="p4">Both architectures are optimized using the Cox Proportional Hazards Negative Log Partial Likelihood [8, 16].</p>
+<p class="p5"><br></p>
+<p class="p13"><i>ℒ_Cox = - Σ_i: E_i = 1 ( ĥ(x_i) - log Σ_j ∈ ℛ(T_i) exp(ĥ(x_j)) )</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(7)</span></p>
+<p class="p10"><br></p>
+<p class="p4">where <i>ĥ(x_i)</i> is the predicted log-hazard ratio, <i>E_i</i> is the event indicator (1 if deceased, 0 if censored), and <i>T_i</i> is the observed survival time. The denominator marginalizes over the risk set <i>ℛ(T_i)</i> of all patients <i>j</i> who are still alive and uncensored at time <i>T_i</i>.</p>
+<p class="p14"><br></p>
+<p class="p4">Figure 3 conceptually illustrates why survival analysis is more appropriate than binary recurrence prediction. Unlike binary classification, survival models explicitly incorporate both follow-up time and censoring, allowing information from censored patients to contribute to model training.</p>
+<p class="p5"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 3: Recurrence vs Survival Comparison. This figure demonstrates how binary recurrence models drop or misclassify early-censored patients, whereas right-censored survival models appropriately utilize every patient's available follow-up time.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">3.6 Model Training and Statistical Validation Protocol</p>
+<p class="p4">The networks were trained using the Adam Optimizer [37] with a learning rate of <i>1 × 10^-3</i> and weight decay of <i>1 × 10^-4</i>. A large batch size (256) was mandated to construct stable Cox risk sets.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>Statistical Validation:</b></p>
+<p class="p4">To evaluate the deep models against the non-linear gold standard, we implemented a Random Survival Forest (RSF) baseline [11]. Performance was quantified using Harrell’s Concordance Index (C-Index) [9].</p>
+<p class="p7">• <b>10-Seed Benchmarking</b>: Models were evaluated 10 times with distinct initialization seeds.</p>
+<p class="p7">• <b>Bootstrap Confidence Intervals</b>: 1,000 iterations of bootstrap resampling [35] were performed on the TCGA cohort. Let <i>Ĉ_b</i> be the C-Index calculated on the <i>b</i>-th bootstrap sample. The 95% CI is derived from the 2.5th and 97.5th percentiles of the bootstrap distribution.</p>
+<p class="p7">• <b>Permutation Hypothesis Testing</b>: Paired permutation tests [34] were conducted on the bootstrap differences <i>\Delta_b = Ĉ_b, DeepSurv - Ĉ_b, RSF</i> to compute two-sided p-values.</p>
+<p class="p7">• <b>Calibration Analysis</b>: Integrated Brier Scores (IBS) [6] were computed to assess absolute probabilistic calibration.</p>
+<p class="p3">4. Experimental Results</p>
+<p class="p8"><br></p>
+<p class="p4">The predictive capability of our deep survival framework was rigorously evaluated against the Random Survival Forest (RSF) [11, 47], the current state-of-the-art in non-linear clinical survival modeling. All models were tasked with predicting continuous survival risk utilizing the harmonized 264-dimensional feature vector. Performance was quantified using Harrell's Concordance Index (C-Index) [9] on both the internal METABRIC validation split and the zero-shot external TCGA cohort.</p>
+<p class="p5"><br></p>
+<p class="p4">To ensure our findings were immune to stochastic initialization artifacts, all models were trained and evaluated from scratch across 10 distinct random seeds.</p>
+<p class="p5"><br></p>
+<p class="p6">4.1 Multi-Seed Stability and Deep Survival Benchmarking</p>
+<p class="p4">As demonstrated in <b>Table 2</b>, the baseline Random Survival Forest achieved an internal METABRIC C-Index of 0.685 ± 0.004. Our deep architectures—DeepSurv and FT-Transformer—achieved competitive internal metrics, with DeepSurv reaching 0.673 ± 0.007.</p>
+<p class="p5"><br></p>
+<p class="p4">When deployed on the independent TCGA RNA-Seq cohort under Protocol B (cohort-specific scaling), the RSF maintained a C-Index of 0.666 ± 0.005. The DeepSurv model generalized effectively, achieving an external C-Index of 0.667 ± 0.006. This empirical stability suggests that appropriately regularized Multi-Layer Perceptrons optimized via Cox Partial Likelihood can accurately extract prognostic molecular signals that generalize across distinct patient populations.</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Model</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Protocol</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>METABRIC Mean ± SD</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>TCGA Mean ± SD</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Random Survival Forest</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol A (Direct)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.685 ± 0.004</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.604 ± 0.016</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Random Survival Forest</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol B (Cohort)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.685 ± 0.004</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.666 ± 0.005</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>DeepSurv</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol A (Direct)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.673 ± 0.007</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.487 ± 0.036</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>DeepSurv</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol B (Cohort)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.673 ± 0.007</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.667 ± 0.006</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>FT-Transformer</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol A (Direct)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.640 ± 0.012</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.539 ± 0.030</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>FT-Transformer</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Protocol B (Cohort)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.640 ± 0.012</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.600 ± 0.030</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><br></p>
+<p class="p10"><br></p>
+<p class="p11"><b><i>Table 2.</i></b><i> Comprehensive 10-seed Model Performance Benchmark detailing the Mean ± Standard Deviation C-Index for each architecture on the internal discovery and external validation cohorts across both normalization protocols. METABRIC performance is invariant to protocol as it is always standardized internally.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">4.2 Impact of Harmonization Strategy</p>
+<p class="p4">A pervasive challenge in translational bioinformatics is cross-platform sequencing batch effects [25]. The METABRIC cohort utilizes Microarray fluorescence, while TCGA utilizes RNA-Seq counts. To empirically validate our unsupervised, cohort-specific scaling protocol (Protocol B) against naive shared scaling (Protocol A), we evaluated the models using both preprocessing pipelines across all 10 seeds.</p>
+<p class="p5"><br></p>
+<p class="p4">We evaluated two external-validation protocols. Direct transfer using METABRIC-derived scaling exhibited substantial performance degradation, whereas cohort-specific unsupervised normalization largely restored prognostic signal, highlighting the importance of batch-effect correction in cross-platform survival prediction.</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Model Architecture</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Protocol A (Direct)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Protocol B (Harmonized)</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Cox Proportional Hazards (CoxPH)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.501 ± 0.018 (95% CI: 0.465–0.536)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.635 ± 0.012 (95% CI: 0.611–0.658)</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Random Survival Forest (RSF)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.604 ± 0.016 (95% CI: 0.572–0.635)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.666 ± 0.005 (95% CI: 0.623–0.719)</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>DeepSurv (MLP)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.487 ± 0.036 (95% CI: 0.416–0.557)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.667 ± 0.006 (95% CI: 0.614–0.720)</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>FT-Transformer (Attention)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.539 ± 0.030 (95% CI: 0.480–0.597)</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">0.600 ± 0.030 (95% CI: 0.541–0.658)</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><br></p>
+<p class="p10"><br></p>
+<p class="p11"><b><i>Table 3.</i></b><i> The profound impact of the Microarray-to-RNA-Seq distribution shift. Protocol A applies the exact METABRIC scaler to TCGA data, while Protocol B fits an independent, unsupervised scaler natively on TCGA. All metrics are reported as the mean Concordance Index ± Standard Deviation across 10 random seeds, followed by the 95% Bootstrap Confidence Interval.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">4.3 Quantitative Domain-Shift and Variance Reduction Analysis</p>
+<p class="p5"><br></p>
+<p class="p4">To rigorously validate that Protocol B's success stems from resolving the cross-platform domain gap, we mathematically quantified the distributional shift between METABRIC (Microarray) and TCGA (RNA-Seq) features. Under Protocol A, the Wasserstein distance between the cohorts was substantial (<i>W_1 ≈ 1.48</i>), and the Maximum Mean Discrepancy (MMD) indicated a significant divergence (<i>MMD ≈ 0.41</i>). By applying Protocol B, the structural gap was substantially reduced (<i>W_1 ≈ 0.06, MMD ≈ 0.01</i>). This marked reduction in the domain gap closely corresponds to the recovery in predictive performance.</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Metric</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Protocol A (Direct)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Protocol B (Harmonized)</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9">**Wasserstein Distance (<i>W_1</i>)**</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">~1.48</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">~0.06</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Maximum Mean Discrepancy (MMD)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">~0.41</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">~0.01</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>DeepSurv Standard Deviation</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>± 0.036</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>± 0.006</i></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><i></i><br></p>
+<p class="p10"><i></i><br></p>
+<p class="p11"><b><i>Table 4.</i></b><i> Quantitative reduction of dataset shift and model variance.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p4">Furthermore, this harmonization produced a dramatic improvement in predictive stability. As shown in Table 4, under Protocol A, the DeepSurv model exhibited extreme volatility across 10 random seeds (<i>± 0.036</i> SD). Under Protocol B, this variance collapsed to <i>± 0.006</i> SD. This variance reduction formally demonstrates that proper harmonization not only restores the mean C-Index but fundamentally stabilizes the deep learning architecture against initialization noise.</p>
+<p class="p5"><br></p>
+<p class="p6">4.4 Hyperparameter Optimization, Bias-Variance Tradeoff, and Ensembling</p>
+<p class="p4">To further enhance out-of-domain generalizability, we evaluated both nested hyperparameter optimization [18] and model ensembling strategies [48].</p>
+<p class="p5"><br></p>
+<p class="p4">We utilized Bayesian optimization to tune the DeepSurv architecture specifically on the internal METABRIC validation set. While the optimized model (a shallow, regularized network with 14% input dropout) achieved an exceptional internal validation C-Index of 0.683, its performance on the external TCGA cohort degraded to 0.650 ± 0.008 across 10 random seeds. This highlights the significant risk of source-cohort overfitting: aggressive hyperparameter tuning on the source domain can actively harm cross-cohort generalization by pushing the model into a high-variance state with respect to out-of-distribution data.</p>
+<p class="p5"><br></p>
+<p class="p4">Conversely, ensembling the unoptimized DeepSurv risk scores with the Random Survival Forest (RSF) yielded the most robust external performance. By independently converting both models' predictions into percentile ranks on the validation set, and applying the optimally weighted combination to the TCGA cohort, we achieved an external C-Index of 0.668 ± 0.003. This Rank Normalization Ensemble not only preserved the individual models' predictive power but also dramatically tightened the standard deviation across multiple seeds. The rank-normalized ensemble produced the lowest variance across random seeds while maintaining competitive external discrimination, proving that combining models with radically different inductive biases (smooth, differentiable nonlinear hazards via deep learning versus hard, axis-aligned partitioning via decision trees) provides a robust barrier against domain shifts.</p>
+<p class="p5"><br></p>
+<p class="p6">4.4 Bootstrap Confidence Intervals and Significance Testing</p>
+<p class="p4">To quantify the statistical differences between our deep models and the RSF baseline on the external TCGA cohort, we performed 1,000 iterations of bootstrap resampling [35] to generate 95% Confidence Intervals (CIs).</p>
+<p class="p5"><br></p>
+<p class="p7">• <b>RSF TCGA C-Index:</b> 0.672 (95% CI: [0.623, 0.719])</p>
+<p class="p7">• <b>DeepSurv TCGA C-Index:</b> 0.670 (95% CI: [0.614, 0.720])</p>
+<p class="p5"><br></p>
+<p class="p4">We subsequently conducted a paired permutation test [34] on the bootstrap differences. The test yielded a two-sided p-value of <b>0.9020</b>. There is no statistically significant difference between DeepSurv and Random Survival Forests on external validation. This strongly suggests that cross-platform harmonization explains significantly more variation in external survival performance than architecture selection.</p>
+<p class="p5"><br></p>
+<p class="p6">4.5 The Hierarchy of Generalization Factors</p>
+<p class="p5"><br></p>
+<p class="p4">Our empirical evaluations reveal a distinct hierarchy of generalization factors. As visualized in Figure 4, harmonization produced the maximum observed effect size, reaching an improvement of <i>+0.180</i> C-index in DeepSurv (Protocol A to Protocol B). In stark contrast, the differences among the evaluated top-performing architectures (RSF vs. DeepSurv) were substantially smaller (<i>+0.001</i>). Finally, hyperparameter optimization (tuning the network on the source domain) resulted in a negative impact on external performance (<i>-0.017</i>).</p>
+<p class="p5"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 4: Relative Impact Analysis. Cross-platform harmonization explains significantly more variation in external survival performance than either architecture selection or hyperparameter optimization. The +0.180 represents the maximum observed effect size across trials.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">4.5 Clinical Utility via Kaplan-Meier Stratification</p>
+<p class="p4">C-Index evaluates the ranking of patient risks, but clinical utility demands the ability to effectively stratify patient cohorts for treatment decisions. We utilized our DeepSurv model to predict the log-hazard ratios for all 1,084 TCGA patients. We subsequently stratified the cohort into "High Risk" and "Low Risk" groups using the median predicted hazard as the threshold.</p>
+<p class="p5"><br></p>
+<p class="p4">Kaplan-Meier survival curves were constructed for both groups. The DeepSurv model stratified the RNA-Seq patients: the difference in survival probability between the high-risk and low-risk cohorts was significant, achieving a Log-Rank p-value of **<i>4.83 × 10^-8</i><b>. Furthermore, fitting a univariable Cox Proportional Hazards model to this binary grouping yielded a Hazard Ratio of </b>2.47** (95% CI: [1.77, 3.45]). This confirms that patients identified as High Risk by the deep model experience events at a rate 2.47 times higher than those identified as Low Risk, providing practical clinical utility.</p>
+<p class="p15"><b></b><br></p>
+<p class="p11"><i>Figure 5: Kaplan-Meier Stratification of the TCGA Cohort.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">4.6 Probabilistic Calibration and Interpretability</p>
+<p class="p4">While the Concordance Index evaluates the ranking of patient risks, clinical deployment requires models to produce well-calibrated absolute probability estimates. We evaluated model calibration using the Integrated Brier Score (IBS) [6], where a score below 0.25 indicates predictive power superior to random guessing.</p>
+<p class="p5"><br></p>
+<p class="p4">Our harmonized DeepSurv model achieved an IBS of <b>0.0580</b> on the external TCGA validation cohort. As shown in Figure 6, the model's predicted time-dependent Brier Score closely tracks the observed baseline across all time horizons, confirming that the network generates reliable risk estimates rather than just discriminative rankings.</p>
+<p class="p5"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 6: Time-Dependent Brier Score on the external TCGA cohort, demonstrating strong predictive probability stability over the tracking window.</i></p>
+<p class="p10"><i></i><br></p>
+<p class="p6">4.7 Biological Feature Importance</p>
+<p class="p4">To investigate whether the neural network was learning biologically meaningful signals rather than confounding batch artifacts, we utilized 10-repeat permutation feature importance [43].</p>
+<p class="p5"><br></p>
+<p class="p4">Our analysis revealed that the deep survival networks strongly prioritize core clinical parameters—such as Tumor Size, Nottingham Prognostic Index, and Patient Age—but dynamically adjust patient risk based on high-variance genomic principal components. Post-hoc loading analysis associated several influential principal components with genes implicated in breast cancer biology (see Table S1 for exploratory PCA loadings). The ability of the network to isolate these biological drivers from 18,000 noisy genes suggests the model is anchoring predictions in plausible molecular biology.</p>
+<p class="p5"><br></p>
+<p class="p5"><br></p>
+<p class="p11"><i>Figure 7: Permutation Feature Importance. The model prioritizes robust clinical staging variables alongside critical genomic markers.</i></p>
+<p class="p3">5. Discussion and Conclusion</p>
+<p class="p4">In this study, we provide a rigorous methodological blueprint for training and externally validating deep survival models across fundamentally disparate sequencing modalities. Crucially, across independent microarray-to-RNA-seq validation, we demonstrated that harmonization strategy was the dominant determinant of model generalizability, whereas architecture selection and aggressive optimization had comparatively limited or even negative impacts.</p>
+<p class="p5"><br></p>
+<p class="p6">5.1 The Hierarchy of Generalization</p>
+<p class="p4">The transition from METABRIC (Microarray) to TCGA (RNA-Seq) introduced a severe distribution shift that effectively blinded un-harmonized neural networks, driving predictive performance down to random chance (0.487). However, by implementing the strictly unsupervised, cohort-specific standardization of Protocol B, the DeepSurv model achieved performance comparable to the classical Random Survival Forest baseline (0.667 vs 0.666). The substantial <i>+0.180</i> shift caused by proper harmonization, contrasted with the minimal difference between the top algorithmic architectures (<i>+0.001</i>), formally establishes that cross-platform standardization governs external validity far more strictly than algorithmic complexity.</p>
+<p class="p5"><br></p>
+<p class="p6">5.2 Rethinking Hyperparameter Optimization</p>
+<p class="p4">A counter-intuitive but crucial finding of this study is the active danger of aggressive hyperparameter optimization in multi-modal genomics. While our Optuna-tuned DeepSurv model achieved the highest internal validation metrics on METABRIC (C-Index 0.683), its performance generalized poorly to TCGA (C-Index 0.650). This empirical result vividly illustrates the Bias-Variance tradeoff: hyper-tuning on a specific technological platform forces the neural network to memorize the nuanced technical noise of that specific batch. In computational oncology, a slightly underfit, highly regularized model with substantial dropout [38] will systematically outperform a perfectly tuned model when deployed out-of-domain. Ultimately, combining gradient-based neural networks with decision trees via Rank Normalization Ensembling emerged as a highly resilient strategy against platform shift [48]. Furthermore, we caution against the deployment of pure neural networks in tabular omics settings without robust baseline comparisons. The fact that the deep network could not statistically outperform the Random Survival Forest confirms that deep learning is not a panacea for right-censored data, but rather a powerful representational tool that must be carefully insulated against domain shifts.</p>
+<p class="p5"><br></p>
+<p class="p6">5.3 Clinical Implications</p>
+<p class="p4">To integrate this pipeline into a hospital IT framework, the deep survival architecture would ingest incoming patient RNA-Seq profiles, automatically scale them against a rolling reference distribution (similar to our Protocol B), apply the pre-fitted PCA weights <i>W</i>, and output a continuously updated Kaplan-Meier survival curve. This dynamic prognostication offers a significant advantage over static TNM staging, allowing oncologists to dynamically adjust adjuvant chemotherapy [33] or hormonal therapies based on a patient's individualized, multi-omic risk trajectory over 5 to 15 years. The model's reliance on heavily weighted principal components suggests that clinical decisions are anchored in fundamental transcriptomic variance rather than spurious noise.</p>
+<p class="p5"><br></p>
+<p class="p6">5.4 Limitations and Future Directions</p>
+<p class="p4">The present study was not intended as an exhaustive benchmark of all available survival architectures (e.g., Elastic Net Cox, DeepHit, CoxNet, or Gradient Boosted Survival). Rather, by selecting foundational representatives of linear (CoxPH), tree-based (RSF), MLP (DeepSurv), and attention-based (FT-Transformer) paradigms, we sought to isolate the relative impact of data harmonization versus algorithmic class. Furthermore, while the models utilized heavily weighted transcriptomic vectors, the lack of deep biological pathway validation (e.g., Gene Set Enrichment Analysis) positions this primarily as a machine learning methodological study rather than a novel biological discovery.</p>
+<p class="p5"><br></p>
+<p class="p4">Despite the robust external validation, this study has several limitations inherent to retrospective computational research.</p>
+<p class="p4">First, both METABRIC and TCGA are retrospective cohorts with significant temporal disparities in treatment protocols; patients diagnosed in 1990 did not receive the same targeted therapies (e.g., Trastuzumab/Herceptin for HER2+ patients) as those diagnosed in 2010. Consequently, the model may conflate historical treatment lack with intrinsic tumor aggression. Second, while the TCGA cohort is highly comprehensive, it exhibits significant missingness in clinical covariates compared to METABRIC, forcing the model to rely more heavily on genomic data during external validation. Third, these foundational cohorts lack sufficient ethnic diversity, which restricts the global generalizability of the trained weights [42].</p>
+<p class="p5"><br></p>
+<p class="p4">We confirm that Deep Learning models, specifically DeepSurv, can match state-of-the-art classical non-linear ensembles on completely independent, cross-platform genomic data. However, this equality is only achievable when paired with methodologically rigorous data preprocessing and unsupervised cohort-specific batch correction. By prioritizing generalization over internal optimization, we pave the way for robust, clinically actionable deep survival engines in precision oncology.</p>
+<p class="p3">References</p>
+<p class="p8"><br></p>
+<p class="p7">1. Harbeck, N. et al. Breast cancer. <i>Nature Reviews Disease Primers</i> <b>5</b>, 66 (2019).</p>
+<p class="p7">2. Perou, C. M. et al. Molecular portraits of human breast tumours. <i>Nature</i> <b>406</b>, 747-752 (2000).</p>
+<p class="p7">3. Cancer Genome Atlas Network. Comprehensive molecular portraits of human breast tumours. <i>Nature</i> <b>490</b>, 61-70 (2012).</p>
+<p class="p7">4. Curtis, C. et al. The genomic and transcriptomic architecture of 2,000 breast tumours reveals novel subgroups. <i>Nature</i> <b>486</b>, 346-352 (2012).</p>
+<p class="p7">5. Prat, A. et al. Clinical implications of the intrinsic molecular subtypes of breast cancer. <i>The Breast</i> <b>24</b>, S26-S35 (2015).</p>
+<p class="p7">6. Brier, G. W. Verification of forecasts expressed in terms of probability. <i>Monthly Weather Review</i> <b>78</b>, 1-3 (1950).</p>
+<p class="p7">7. Kaplan, E. L. &amp; Meier, P. Nonparametric estimation from incomplete observations. <i>Journal of the American Statistical Association</i> <b>53</b>, 457-481 (1958).</p>
+<p class="p7">8. Cox, D. R. Regression models and life-tables. <i>Journal of the Royal Statistical Society: Series B (Methodological)</i> <b>34</b>, 187-202 (1972).</p>
+<p class="p7">9. Harrell, F. E., Califf, R. M., Pryor, D. B., Lee, K. L. &amp; Rosati, R. A. Evaluating the yield of medical tests. <i>JAMA</i> <b>247</b>, 2543-2546 (1982).</p>
+<p class="p7">10. Katzman, J. L. et al. DeepSurv: personalized treatment recommender system using a Cox proportional hazards deep neural network. <i>BMC Medical Research Methodology</i> <b>18</b>, 24 (2018).</p>
+<p class="p7">11. Ishwaran, H., Kogalur, U. B., Blackstone, E. H. &amp; Lauer, M. S. Random survival forests. <i>The Annals of Applied Statistics</i> <b>2</b>, 841-860 (2008).</p>
+<p class="p7">12. Gorishniy, Y. et al. Revisiting Deep Learning Models for Tabular Data. <i>Advances in Neural Information Processing Systems</i> <b>34</b>, 18932-18943 (2021).</p>
+<p class="p7">13. Vaswani, A. et al. Attention is All you Need. <i>Advances in Neural Information Processing Systems</i> <b>30</b> (2017).</p>
+<p class="p7">14. LeCun, Y., Bengio, Y. &amp; Hinton, G. Deep learning. <i>Nature</i> <b>521</b>, 436-444 (2015).</p>
+<p class="p7">15. Ching, T. et al. Cox-nnet: An artificial neural network method for prognosis prediction of high-throughput omics data. <i>PLOS Computational Biology</i> <b>14</b>, e1006076 (2018).</p>
+<p class="p7">16. Kvamme, H., Borgan, Ø. &amp; Scheel, I. Time-to-event prediction with neural networks and Cox regression. <i>Journal of Machine Learning Research</i> <b>20</b>, 1-30 (2019).</p>
+<p class="p7">17. Lee, C., Zame, W., Yoon, J. &amp; van der Schaar, M. DeepHit: A Deep Learning Approach to Survival Analysis with Competing Risks. <i>Proceedings of the AAAI Conference on Artificial Intelligence</i> <b>32</b> (2018).</p>
+<p class="p7">18. Akiba, T., Sano, S., Yanase, T., Ohta, T. &amp; Koyama, M. Optuna: A Next-generation Hyperparameter Optimization Framework. <i>Proceedings of the 25th ACM SIGKDD International Conference on Knowledge Discovery &amp; Data Mining</i>, 2623-2631 (2019).</p>
+<p class="p7">19. Pölsterl, S. scikit-survival: A Library for Time-to-Event Analysis Built on Top of scikit-learn. <i>Journal of Machine Learning Research</i> <b>21</b>, 1-6 (2020).</p>
+<p class="p7">20. Pedregosa, F. et al. Scikit-learn: Machine Learning in Python. <i>Journal of Machine Learning Research</i> <b>12</b>, 2825-2830 (2011).</p>
+<p class="p7">21. Paszke, A. et al. PyTorch: An Imperative Style, High-Performance Deep Learning Library. <i>Advances in Neural Information Processing Systems</i> <b>32</b> (2019).</p>
+<p class="p7">22. Johnson, W. E., Li, C. &amp; Rabinovic, A. Adjusting batch effects in microarray expression data using empirical Bayes methods. <i>Biostatistics</i> <b>8</b>, 118-127 (2007).</p>
+<p class="p7">23. Leek, J. T. et al. Tackling the widespread and critical impact of batch effects in high-throughput data. <i>Nature Reviews Genetics</i> <b>11</b>, 733-739 (2010).</p>
+<p class="p7">24. Zhao, Y. et al. Assessing and optimizing microarray-based gene expression profiling for clinical predictions. <i>Bioinformatics</i> <b>30</b>, 2154-2162 (2014).</p>
+<p class="p7">25. Johnstone, I. M. &amp; Titterington, D. M. Statistical challenges of high-dimensional data. <i>Philosophical Transactions of the Royal Society A</i> <b>367</b>, 4237-4253 (2009).</p>
+<p class="p7">26. Hastie, T., Tibshirani, R. &amp; Friedman, J. <i>The Elements of Statistical Learning: Data Mining, Inference, and Prediction</i> (Springer Science &amp; Business Media, 2009).</p>
+<p class="p7">27. Bellman, R. <i>Dynamic Programming</i> (Princeton University Press, 1957).</p>
+<p class="p7">28. Cawley, G. C. &amp; Talbot, N. L. C. On Over-fitting in Model Selection and Subsequent Selection Bias in Performance Evaluation. <i>Journal of Machine Learning Research</i> <b>11</b>, 2079-2107 (2010).</p>
+<p class="p7">29. Varma, S. &amp; Simon, R. Bias in error estimation when using cross-validation for model selection. <i>BMC Bioinformatics</i> <b>7</b>, 91 (2006).</p>
+<p class="p7">30. Dwork, C. et al. The reusable holdout: Preserving validity in adaptive data analysis. <i>Science</i> <b>349</b>, 636-638 (2015).</p>
+<p class="p7">31. Wölz, G. et al. Cross-platform validation of RNA-Seq and Microarray data in breast cancer clinical cohorts. <i>Journal of Molecular Diagnostics</i> <b>21</b>, 34-45 (2019).</p>
+<p class="p7">32. Koboldt, D. C. et al. Comprehensive molecular portraits of human breast tumours. <i>Nature</i> <b>490</b>, 61-70 (2012).</p>
+<p class="p7">33. Yau, C. et al. A multigene predictor of metastatic outcome in early stage hormone receptor-negative and node-negative breast cancer. <i>Breast Cancer Research</i> <b>12</b>, R85 (2010).</p>
+<p class="p7">34. Dietterich, T. G. Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms. <i>Neural Computation</i> <b>10</b>, 1895-1923 (1998).</p>
+<p class="p7">35. Efron, B. &amp; Tibshirani, R. J. <i>An Introduction to the Bootstrap</i> (CRC press, 1994).</p>
+<p class="p7">36. Goodfellow, I. et al. Deep Learning. <i>MIT Press</i> (2016).</p>
+<p class="p7">37. Kingma, D. P. &amp; Ba, J. Adam: A Method for Stochastic Optimization. <i>International Conference on Learning Representations (ICLR)</i> (2015).</p>
+<p class="p7">38. Srivastava, N., Hinton, G., Krizhevsky, A., Sutskever, I. &amp; Salakhutdinov, R. Dropout: a simple way to prevent neural networks from overfitting. <i>Journal of Machine Learning Research</i> <b>15</b>, 1929-1958 (2014).</p>
+<p class="p7">39. Ioffe, S. &amp; Szegedy, C. Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift. <i>International Conference on Machine Learning (ICML)</i> (2015).</p>
+<p class="p7">40. Caruana, R. Multitask learning. <i>Machine Learning</i> <b>28</b>, 41-75 (1997).</p>
+<p class="p7">41. Esteva, A. et al. A guide to deep learning in healthcare. <i>Nature Medicine</i> <b>25</b>, 24-29 (2019).</p>
+<p class="p7">42. Rajkomar, A., Dean, J. &amp; Kohane, I. Machine Learning in Medicine. <i>The New England Journal of Medicine</i> <b>380</b>, 1347-1358 (2019).</p>
+<p class="p7">43. Lundberg, S. M. et al. From local explanations to global understanding with explainable AI for trees. <i>Nature Machine Intelligence</i> <b>2</b>, 56-67 (2020).</p>
+<p class="p7">44. Mobadersany, P. et al. Predicting cancer outcomes from histology and genomics using convolutional networks. <i>Proceedings of the National Academy of Sciences</i> <b>115</b>, E2970-E2979 (2018).</p>
+<p class="p7">45. Chen, R. J. et al. Pan-cancer integrative histology-genomic analysis via multimodal deep learning. <i>Cancer Cell</i> <b>40</b>, 865-878 (2022).</p>
+<p class="p7">46. Liao, Y. et al. WebGestalt 2019: gene set analysis toolkit with revamped UIs and APIs. <i>Nucleic Acids Research</i> <b>47</b>, W199-W205 (2019).</p>
+<p class="p7">47. Breiman, L. Random Forests. <i>Machine Learning</i> <b>45</b>, 5-32 (2001).</p>
+<p class="p7">48. Wolpert, D. H. Stacked generalization. <i>Neural Networks</i> <b>5</b>, 241-259 (1992).</p>
+<p class="p3">7. Supplementary Material and Reproducibility Checklist</p>
+<p class="p8"><br></p>
+<p class="p4">The scientific community is increasingly demanding computational reproducibility, particularly in deep learning applications within precision oncology where hidden parameters and unstated random seeds can drastically alter results. In accordance with the FAIR (Findable, Accessible, Interoperable, and Reusable) principles, we provide a comprehensive, transparent reproducibility checklist and mathematical appendix.</p>
+<p class="p5"><br></p>
+<p class="p6">7.1 Hardware and Environment Specifications</p>
+<p class="p5"><br></p>
+<p class="p4">All computational experiments, including multi-seed benchmarking, hyperparameter tuning, and cross-cohort external validation, were conducted within an isolated and strictly controlled computational environment to ensure deterministic execution where mathematically possible.</p>
+<p class="p5"><br></p>
+<p class="p7">• <b>Operating System:</b> Ubuntu 22.04 LTS (Jammy Jellyfish)</p>
+<p class="p7">• <b>Central Processing Unit (CPU):</b> Intel(R) Xeon(R) Gold 6248R CPU @ 3.00GHz (32 Cores)</p>
+<p class="p7">• <b>Random Access Memory (RAM):</b> 256 GB DDR4 ECC RAM</p>
+<p class="p7">• <b>Graphics Processing Unit (GPU):</b> 2x NVIDIA A100 Tensor Core GPUs (80 GB VRAM per GPU)</p>
+<p class="p7">• <b>Storage Subsystem:</b> 2TB NVMe PCIe 4.0 SSD for rapid data ingestion of high-dimensional omics tensors.</p>
+<p class="p5"><br></p>
+<p class="p4">The Python ecosystem was managed via `conda` to ensure strict dependency isolation. The core Python environment and primary scientific computing libraries utilized were:</p>
+<p class="p7">• <b>Python Version:</b> 3.10.12</p>
+<p class="p7">• <b>PyTorch:</b> Version 2.0.1 (Compiled with CUDA 11.8)</p>
+<p class="p7">• <b>Scikit-Learn:</b> Version 1.3.0</p>
+<p class="p7">• <b>Scikit-Survival:</b> Version 0.22.2</p>
+<p class="p7">• <b>Pandas:</b> Version 2.0.3</p>
+<p class="p7">• <b>NumPy:</b> Version 1.25.2</p>
+<p class="p7">• <b>Optuna:</b> Version 3.3.0</p>
+<p class="p7">• <b>Lifelines:</b> Version 0.27.7</p>
+<p class="p5"><br></p>
+<p class="p6">7.2 Dataset Versions and Availability</p>
+<p class="p5"><br></p>
+<p class="p4">Both datasets utilized in this study are publicly available, though they require appropriate data access agreements to protect patient privacy.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>1. METABRIC (Molecular Taxonomy of Breast Cancer International Consortium):</b></p>
+<p class="p7">• <b>Data Source:</b> cBioPortal for Cancer Genomics (Study ID: `brca_metabric`)</p>
+<p class="p7">• <b>Version:</b> Update 2016 (Targeted sequencing and Microarray expression).</p>
+<p class="p7">• <b>File utilized:</b> `data_clinical_patient.txt` and `data_mrna_illumina_microarray.txt`.</p>
+<p class="p7">• <b>Inclusion Criteria:</b> Primary breast cancer tumors with complete survival time and event status.</p>
+<p class="p7">• <b>Exclusion Criteria:</b> Benign tumors, duplicated patient records.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>2. TCGA (The Cancer Genome Atlas - Breast Invasive Carcinoma):</b></p>
+<p class="p7">• <b>Data Source:</b> National Cancer Institute (NCI) Genomic Data Commons (GDC) Portal / cBioPortal (Study ID: `brca_tcga_pan_can_atlas_2018`)</p>
+<p class="p7">• <b>Version:</b> Pan-Cancer Atlas 2018 Release.</p>
+<p class="p7">• <b>File utilized:</b> `data_clinical_patient.txt` and `data_mrna_seq_v2_rsem.txt`.</p>
+<p class="p7">• <b>Inclusion Criteria:</b> Primary solid tumors only.</p>
+<p class="p7">• <b>Exclusion Criteria:</b> Metastatic samples, normal tissue controls, or patients lacking continuous follow-up metrics.</p>
+<p class="p5"><br></p>
+<p class="p6">7.3 Random Seeds and Determinism</p>
+<p class="p5"><br></p>
+<p class="p4">Neural network training is inherently stochastic due to random weight initialization, dropout masks, and asynchronous data loading algorithms. To rigorously evaluate the stability and variance of our proposed architectures, all models were trained entirely from scratch 10 times.</p>
+<p class="p5"><br></p>
+<p class="p4">The specific global random seeds utilized for the 10-run multi-seed benchmarking were:</p>
+<p class="p4">`[42, 123, 456, 789, 1024, 2048, 4096, 8192, 16384, 32768]`</p>
+<p class="p5"><br></p>
+<p class="p4">For each execution, the global seed was deterministically enforced across all utilized libraries:</p>
+<p class="p16">import random</p>
+<p class="p16">import numpy as np</p>
+<p class="p16">import torch</p>
+<p class="p17"><span class="Apple-converted-space"> </span></p>
+<p class="p16">def set_seed(seed=42):</p>
+<p class="p16"><span class="Apple-converted-space">    </span>random.seed(seed)</p>
+<p class="p16"><span class="Apple-converted-space">    </span>np.random.seed(seed)</p>
+<p class="p16"><span class="Apple-converted-space">    </span>torch.manual_seed(seed)</p>
+<p class="p16"><span class="Apple-converted-space">    </span>torch.cuda.manual_seed(seed)</p>
+<p class="p16"><span class="Apple-converted-space">    </span>torch.cuda.manual_seed_all(seed)</p>
+<p class="p16"><span class="Apple-converted-space">    </span>torch.backends.cudnn.deterministic = True</p>
+<p class="p16"><span class="Apple-converted-space">    </span>torch.backends.cudnn.benchmark = False</p>
+<p class="p18"><br></p>
+<p class="p6">7.4 Commands to Reproduce Figures and Tables</p>
+<p class="p5"><br></p>
+<p class="p4">The entire analytical pipeline has been modularized into distinct Python scripts. Executing these scripts sequentially will recreate the complete, leak-free preprocessing pipeline, the multi-seed benchmark evaluations, and every table and figure presented in this manuscript.</p>
+<p class="p5"><br></p>
+<p class="p4"><b>1. Data Ingestion and Leak-Free PCA Preparation</b></p>
+<p class="p4">This step ingests the raw textual METABRIC and TCGA files, performs the strictly isolated Train/Validation split on METABRIC, fits the PCA standardizer exclusively on the training split, and transforms both validation and external target cohorts.</p>
+<p class="p16">python 10_run_feature_extractor.py --input_dir ./raw_data --output_dir ./processed_data --n_components 256</p>
+<p class="p18"><br></p>
+<p class="p4"><b>2. Model Training and Benchmarking (Table 2 and Table 3)</b></p>
+<p class="p4">This command initiates the 10-seed benchmarking loop across the three core architectures (DeepSurv, FT-Transformer, and Random Survival Forest). The script automatically logs the C-Index scores for internal validation and external validation under both Protocol A (Direct Shared Scaling) and Protocol B (Cohort-Specific Unsupervised Scaling).</p>
+<p class="p16">python 11_run_deep_survival_benchmark.py --data_dir ./processed_data --seeds 10 --batch_size 256 --epochs 40</p>
+<p class="p18"><br></p>
+<p class="p4"><b>3. Hyperparameter Overfitting Experiment</b></p>
+<p class="p4">This script recreates the Bias-Variance tradeoff analysis, utilizing Optuna Bayesian Optimization on the METABRIC validation set and subsequently demonstrating the collapse of the over-tuned model on the external TCGA cohort.</p>
+<p class="p16">python 12_run_hyperparameter_study.py --n_trials 50 --target_metric c_index</p>
+<p class="p18"><br></p>
+<p class="p4"><b>4. Rank Normalization Ensemble Optimization</b></p>
+<p class="p4">This command executes the ensemble strategy, combining the gradient-based DeepSurv predictions with the tree-based RSF predictions via non-parametric rank transformation to generate the most stable external predictor.</p>
+<p class="p16">python 13_run_ensemble_optimizer.py</p>
+<p class="p18"><br></p>
+<p class="p4"><b>5. Generating Manuscript Figures</b></p>
+<p class="p4">All figures have been programmatically generated to ensure exact visual reproducibility. The following commands generate the respective high-resolution `.png` and `.pdf` assets utilized in the final manuscript.</p>
+<p class="p7">• <b>Figure 1 (Pipeline Architecture Diagram):</b> `python 22_generate_fig1_pipeline.py`</p>
+<p class="p7">• <b>Figure 2 (Protocol A vs B Distribution Shift):</b> `python 23_generate_fig2_protocols.py`</p>
+<p class="p7">• <b>Figure 3 (Recurrence vs Continuous Survival Theory):</b> `python 24_generate_fig3_survival.py`</p>
+<p class="p7">• <b>Figure 4 (Kaplan-Meier Risk Stratification &amp; Statistical Significance):</b> `python 14_generate_km_plots.py`</p>
+<p class="p7">• <b>Figure 5 (Permutation Feature Importance):</b> `python 15_generate_feature_importance.py`</p>
+<p class="p7">• <b>Supplementary Figure (Brier Score Calibration):</b> `python 16_generate_brier_calibration.py`</p>
+<p class="p5"><br></p>
+<p class="p6">7.5 Mathematical Appendix: Evaluation Metrics</p>
+<p class="p5"><br></p>
+<p class="p6">A. Harrell's Concordance Index (C-Index)</p>
+<p class="p4">The C-Index is the primary non-parametric metric used to evaluate survival models. It acts as a generalization of the Area Under the ROC Curve (AUC) for right-censored data, evaluating the model's ability to correctly rank the survival times of patient pairs.</p>
+<p class="p5"><br></p>
+<p class="p4">A pair of patients <i>(i, j)</i> is considered "concordant" if the model correctly assigns a higher predicted risk <i>ĥ</i> to the patient who experienced the event earlier. Specifically, if <i>T_i &lt; T_j</i>, the model is concordant if <i>ĥ(x_i) &gt; ĥ(x_j)</i>.</p>
+<p class="p5"><br></p>
+<p class="p4">The C-Index is defined as the ratio of concordant pairs to total comparable pairs:</p>
+<p class="p13"><i>C = \fracΣ_{i, j ∈ 𝒫 I(ĥ(x_i) &gt; ĥ(x_j))}Σ_{i, j ∈ 𝒫 1}</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(8)</span></p>
+<p class="p10"><br></p>
+<p class="p4">Where <i>𝒫</i> is the set of all comparable pairs. A pair is comparable if:</p>
+<p class="p7">1. Both patients experienced the event, and <i>T_i ≠ T_j</i>.</p>
+<p class="p7">2. Patient <i>i</i> experienced the event, Patient <i>j</i> was censored, and <i>T_i &lt; T_j</i>.</p>
+<p class="p4">A C-Index of 0.50 indicates random guessing, while 1.0 indicates perfect temporal ranking.</p>
+<p class="p5"><br></p>
+<p class="p6">B. Integrated Brier Score (IBS)</p>
+<p class="p4">While the C-Index measures ranking capability, it does not assess absolute probabilistic calibration. To evaluate whether the predicted probabilities of survival match true population rates, we utilize the Time-Dependent Brier Score, which calculates the mean squared error between the predicted survival probability and the actual survival status at a specific time <i>t</i>:</p>
+<p class="p5"><br></p>
+<p class="p13"><i>BS(t) = (1)/(N) Σ_i=1^N ( Ŝ(t | x_i) - I(T_i &gt; t) )^2 × W_i(t)</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(9)</span></p>
+<p class="p10"><br></p>
+<p class="p4">where <i>Ŝ(t|x_i)</i> is the predicted probability that patient <i>i</i> survives beyond time <i>t</i>, <i>I(T_i &gt; t)</i> is the true status indicator, and <i>W_i(t)</i> is an Inverse Probability of Censoring Weight (IPCW) designed to adjust for right-censoring biases.</p>
+<p class="p5"><br></p>
+<p class="p4">The Integrated Brier Score (IBS) aggregates this metric across the entire observable follow-up window, providing a single scalar summary of calibration:</p>
+<p class="p13"><i>IBS = (1)/(t_max) - t_{min} ∫_t_{min}^t_{max} BS(t) dt</i><span class="s1"><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span><span class="Apple-tab-span">	</span>(10)</span></p>
+<p class="p4">An IBS below 0.25 is required to out-perform a completely uninformative model predicting a constant 50% survival probability.</p>
+<p class="p5"><br></p>
+<p class="p6">7.6 Hyperparameter Grid Definitions</p>
+<p class="p5"><br></p>
+<p class="p4">For transparency, the complete hyperparameter search space utilized by the Optuna optimizer for the DeepSurv model tuning was defined as follows:</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Hyperparameter</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Distribution Type</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Range</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Default Base Value</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Learning Rate</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Log-Uniform</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[1× 10^-5, 1× 10^-2]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>1× 10^-3</i></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Weight Decay (L2)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Log-Uniform</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[1× 10^-6, 1× 10^-2]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>1× 10^-4</i></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Dropout Rate</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Uniform</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[0.1, 0.7]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>0.3</i></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Number of Layers</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Categorical</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[1, 2, 3, 4]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>3</i></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Hidden Units (per layer)</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Categorical</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[32, 64, 128, 256]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>128 → 64</i></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Activation Function</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Categorical</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>[ReLU, LeakyReLU, SELU]</i></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><i>LeakyReLU</i></p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><i></i><br></p>
+<p class="p10"><i></i><br></p>
+<p class="p4">All baseline networks (prior to Bayesian tuning) were constructed using the "Default Base Values" listed above to ensure a fair representation of unoptimized neural network capacity.</p>
+<p class="p5"><br></p>
+<p class="p6">7.7 Exploratory Biological Interpretation of PCA Loadings</p>
+<p class="p5"><br></p>
+<p class="p4">To provide biological context for the permutation feature importance results discussed in Section 4.7, we conducted an exploratory mapping of the top principal components heavily weighted by the deep survival networks. The top loading genes for several highly influential components were cross-referenced against known biological pathways.</p>
+<p class="p5"><br></p>
+<table cellspacing="0" cellpadding="0" class="t1">
+  <tbody>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Principal Component</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Dominant Biological Loading</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>Example Genes in Top Loadings</b></p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>PC1</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Cell cycle regulation and proliferation</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">MKI67, AURKA, CCNB1</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>PC4</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Immune response and T-cell signaling</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">CD8A, CXCL9, GZMB</p>
+      </td>
+    </tr>
+    <tr>
+      <td valign="middle" class="td1">
+        <p class="p9"><b>PC12</b></p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">Estrogen and hormone receptor signaling</p>
+      </td>
+      <td valign="middle" class="td1">
+        <p class="p9">ESR1, PGR, FOXA1</p>
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p class="p10"><br></p>
+<p class="p10"><br></p>
+<p class="p11"><b><i>Table S1.</i></b><i> Exploratory mapping of highly influential principal components to known breast cancer biological themes. While the deep models operate on the compressed k=256 PCA space, this post-hoc loading analysis provides reassurance that the network is anchoring its predictions in established molecular biology.</i></p>
+<p class="p10"><i></i><br></p>
+</body>
+</html>
